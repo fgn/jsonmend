@@ -17,11 +17,11 @@ func TestKeiserLemireUTF8AndEscapeBoundaries(t *testing.T) {
 	}
 
 	validSeqs := [][]byte{
-		[]byte("ëïé"),                              // 2-byte Latin-1 supplement
-		[]byte("\xc2\x80\xdf\xbf"),                 // min/max 2-byte UTF-8
-		[]byte("\xe0\xa0\x80\xed\x9f\xbf"),         // 3-byte boundaries before surrogates
-		[]byte("\xee\x80\x80\xef\xbf\xbf"),         // 3-byte boundaries after surrogates
-		[]byte("\xf0\x90\x80\x80\xf4\x8f\xbf\xbf"), // min/max 4-byte UTF-8
+		[]byte("ëïé"),
+		[]byte("\xc2\x80\xdf\xbf"),
+		[]byte("\xe0\xa0\x80\xed\x9f\xbf"),
+		[]byte("\xee\x80\x80\xef\xbf\xbf"),
+		[]byte("\xf0\x90\x80\x80\xf4\x8f\xbf\xbf"),
 		[]byte(`\n\"\\\/\b\f\r\t\u0041\uD83D\uDE00`),
 		[]byte(strings.Repeat(`\`, 127) + `"`),
 		[]byte(strings.Repeat(`\`, 128) + `n`),
@@ -196,7 +196,6 @@ func TestNumberArrayAutomatonAdversarial(t *testing.T) {
 func TestBulkPrefixResumeAndSWAREdgeCases(t *testing.T) {
 	t.Parallel()
 
-	// Bulk-prefix resume across all 3 resume modes (after ':', at ',', after '{'/'[') at >= 512B.
 	validPrefix := `{"header":"` + strings.Repeat("x", 600) + `","items":[` + strings.Repeat(`{"id":1,"ok":true},`, 20)
 	cases := []struct {
 		name string
@@ -217,7 +216,6 @@ func TestBulkPrefixResumeAndSWAREdgeCases(t *testing.T) {
 		if err != nil || string(gotBytes) != gotStr {
 			t.Fatalf("%s: AppendRepair != Repair: err=%v", tc.name, err)
 		}
-		// Compare against short-prefix version (< 512B, which forces full parseRoot without bulk resume!)
 		shortIn := strings.Replace(tc.in, strings.Repeat("x", 600), "x", 1)
 		shortIn = strings.Replace(shortIn, strings.Repeat("y", 600), "y", 1)
 		shortIn = strings.Replace(shortIn, strings.Repeat(`{"id":1,"ok":true},`, 20), `{"id":1,"ok":true},`, 1)
@@ -233,7 +231,6 @@ func TestBulkPrefixResumeAndSWAREdgeCases(t *testing.T) {
 		}
 	}
 
-	// SWAR borrow false-positive patterns and 6-byte CJK runs.
 	for _, pat := range []string{`\"#`, `\\]`, `\\\\]]`, `\"\"##`, `\\]\n\"#`} {
 		for pad := range 36 {
 			s := `{"k":"` + strings.Repeat("a", pad) + pat + strings.Repeat("z", 36-pad) + `"}`

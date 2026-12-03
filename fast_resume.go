@@ -71,8 +71,6 @@ func canBulkCommitPrefixScalar(prefix []byte, maxDepth int) (int, bool) {
 			hasOpenBracket := false
 			for i+8 <= n {
 				w := loadU64LEPtr(base, i)
-				// Fast-skip 8 bytes when none of '"', '\\', '{', '[', '(' can occur.
-				// Note: '('=0x28, '"' =0x22, '['=0x5B, '\\'=0x5C, '{'=0x7B.
 				m := (((w ^ c22) - c01) |
 					((w ^ c5c) - c01) |
 					((w ^ 0x7b7b7b7b7b7b7b7b) - c01) |
@@ -237,7 +235,6 @@ func (p *parser) tryResumeFromHint(hint resumeHint) (bool, error) {
 		p.parseWhitespaceAndSkipComments(true)
 		startUnwindDepth = hint.depth - 1
 	case resumeAtComma:
-		// Directly enter parseObjectBody / parseArrayBody with initial=false at startUnwindDepth.
 	}
 
 	for d := startUnwindDepth; d >= 1; d-- {

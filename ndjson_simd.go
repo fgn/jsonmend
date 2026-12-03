@@ -9,10 +9,6 @@ import (
 	"unsafe"
 )
 
-// tryFastNDJSONAVX2 validates lines 2..m of a strict valid NDJSON document in a single
-// zero-spill 64B AVX2 pass (with zero-VPSHUFB long-string jumps + Keiser-Lemire UTF-8)
-// and emits the wrapped JSON array with one ClearAVXUpperBits before bulk memmove.
-//
 //go:noinline
 func tryFastNDJSONAVX2(dst, src []byte, wantStr bool, firstValEnd, nextStart, lineMaxDepth int) ([]byte, string, fastScanStatus) {
 	if lineMaxDepth <= 0 {
@@ -506,7 +502,7 @@ loadConsts:
 
 			case stVal:
 
-			default: // stDone: next NDJSON value boundary
+			default:
 				wsStart := pos
 				for wsStart > 0 && charFlags[byteAt(base, wsStart-1)]&flagWhitespace != 0 {
 					wsStart--
@@ -1079,7 +1075,7 @@ loadConsts:
 					return nil, "", fastFallback
 				}
 
-			default: // stDone
+			default:
 				wsStart := pos
 				for wsStart > 0 && charFlags[byteAt(base, wsStart-1)]&flagWhitespace != 0 {
 					wsStart--
@@ -1185,7 +1181,6 @@ func emitNDJSONArray(dst, src []byte, wantStr bool, ends *[1024]int, count, tail
 	return out, "", fastRepaired
 }
 
-// scanNDJSONOverflowValueEnd finds the end byte of an already-validated JSON value at src[i].
 func scanNDJSONOverflowValueEnd(src []byte, i int) int {
 	if valEnd := scanOneValidValue(src, i, 64); valEnd >= 0 {
 		return valEnd

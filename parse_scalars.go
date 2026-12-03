@@ -154,7 +154,6 @@ func (p *parser) parseUnquotedString(isKey bool, depth int) (bool, error) {
 		return false, nil
 	}
 
-	// Single-pass fast path for safe ASCII unquoted object keys (e.g. user_id: 123).
 	if isKey && unquotedKeySafe[p.src[start]] != 0 {
 		j := start + 1
 		for j < n && unquotedKeySafe[p.src[j]] != 0 {

@@ -203,8 +203,6 @@ func popcnt64(x uint64) int {
 	return int((x * 0x0101010101010101) >> 56)
 }
 
-// validateOneUTF8Rune validates one multi-byte UTF-8 rune starting at src[pos] (pos < n)
-// and returns the index immediately after the rune, or -1 if invalid or incomplete.
 func validateOneUTF8Rune(src []byte, pos, n int) int {
 	b := src[pos]
 	if b >= 0xC2 && b <= 0xDF {
@@ -236,8 +234,6 @@ func validateOneUTF8Rune(src []byte, pos, n int) int {
 	return -1
 }
 
-// utf8ValidTail4 checks that a truncated string body src[strBodyStart:end] does not end
-// with an incomplete or invalid multi-byte UTF-8 sequence.
 func utf8ValidTail4(src []byte, strBodyStart, end int) bool {
 	if end <= strBodyStart {
 		return true
@@ -264,9 +260,6 @@ func utf8ValidTail4(src []byte, strBodyStart, end int) bool {
 	return true
 }
 
-// validateUTF8Keiser64 runs the branchless Keiser-Lemire 64B AVX2 UTF-8 validator on
-// src[blockStart : blockStart+64], incorporating the previous 3 bytes when prevHigh != 0.
-//
 //go:noinline
 func validateUTF8Keiser64(base unsafe.Pointer, blockStart int, prevHigh uint64) bool {
 	//nolint:gosec // caller proves blockStart+64 <= len(src)
@@ -310,10 +303,6 @@ func validateUTF8Keiser64(base unsafe.Pointer, blockStart int, prevHigh uint64) 
 	return err0.Or(err1).IsZero()
 }
 
-// scanStringBodyKeiserAVX2 scans an already-opened double-quoted string body starting at
-// src[i] using a zero-spill 64B Keiser-Lemire AVX2 UTF-8 + odd-even backslash loop.
-// Returns (posAfterCloseQuoteOrTruncEnd, strScanKind).
-//
 //go:noinline
 func scanStringBodyKeiserAVX2(src []byte, start, i int, prevWasBS, prevHigh uint64) (int, strScanKind) {
 	n := len(src)
@@ -723,8 +712,6 @@ func scanValidStringTailAVX2(src []byte, i int) (int, strScanKind) {
 	}
 }
 
-// scanDoubleStringRepair scans a double-quoted string for repairInto where append/memmove
-// runs immediately after. Short strings finish in 9-op hoisted SWAR without dirtying YMMs.
 func scanDoubleStringRepair(src []byte, i int) (int, strScanKind) {
 	n := len(src)
 	//nolint:gosec // read-only base pointer bounded by explicit length checks below
@@ -1188,10 +1175,6 @@ const (
 	numTailAfterValue
 )
 
-// scanNumberArrayFast validates a nested RFC 8259 numeric array starting at src[i]
-// (immediately after an opening '[' at baseDepth >= 1) using a 64B bit-parallel
-// VPSHUFB 49-pair adjacency DFA + VPSADBW bracket-depth accumulator.
-//
 //go:noinline
 func scanNumberArrayFast(src []byte, i, baseDepth, maxDepth int, allowTrunc bool) (endPos, endDepth, maxDepthSeen int, status numArrayStatus) {
 	n := len(src)

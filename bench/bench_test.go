@@ -11,7 +11,6 @@ import (
 	"github.com/kaptinlin/jsonrepair"
 )
 
-// Package-level sinks prevent dead-code elimination of benchmarked results.
 var (
 	sinkString string
 	sinkBytes  []byte
@@ -22,7 +21,7 @@ var (
 type repairWorkload struct {
 	name      string
 	input     string
-	wantValid bool // true when input itself is already valid RFC 8259 JSON
+	wantValid bool
 }
 
 var (
@@ -99,8 +98,6 @@ func buildValidLarge100KB() string {
 
 func buildTruncatedLLMStream4KB() string {
 	full := buildValidProse4KB()
-	// Slice cleanly mid-string inside executive_summary after several \n escapes,
-	// leaving unclosed string and unclosed root object.
 	cut := strings.Index(full, "In 10 days")
 	if cut <= 0 {
 		panic("unexpected prose payload layout")
@@ -129,7 +126,6 @@ func buildMalformedLLMMarkdown2KB() string {
 	}
 	b.WriteString("    final_flags: [True, False, None, 'urgent',],\n")
 	b.WriteString("  },\n")
-	// Intentionally truncated mid-string without closing quote, brace, or closing fence.
 	b.WriteString("  summary: 'Operators notified about rollout plan\\n- Follow-up review scheduled")
 	return b.String()
 }
@@ -153,7 +149,6 @@ func buildMalformedLarge50KB() string {
 			i, 20000+i, boolLit, i, 120+(i%20), 72+(i%12), 1+(i%6), i,
 		)
 	}
-	// Truncate cleanly before closing brace to prevent any valid-JSON fast path.
 	b.WriteString("  trailing_stream: 'Still streaming output\\n- Final line")
 	return b.String()
 }

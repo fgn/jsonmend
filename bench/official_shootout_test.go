@@ -177,7 +177,7 @@ func runJSONTestSuiteShootout(t *testing.T, libs []officialLib) {
 
 	type testFile struct {
 		name string
-		kind byte // 'y', 'n', 'i'
+		kind byte
 		data string
 	}
 
@@ -468,7 +468,6 @@ func runMangiucugnaShootout(t *testing.T, libs []officialLib) {
 		}
 		wall := time.Since(start)
 
-		// valid.json
 		vStart := time.Now()
 		vOut, vPan, vRecPan, vErr := officialCallSafe(lib.fn, officialMangiucugnaValid)
 		vWall := time.Since(vStart)
@@ -476,7 +475,6 @@ func runMangiucugnaShootout(t *testing.T, libs []officialLib) {
 		vExact := vErr == nil && vOut == officialMangiucugnaValid
 		vSem := vErr == nil && officialJSONSemanticallyEqual(vOut, officialMangiucugnaValid)
 
-		// invalid.json
 		iStart := time.Now()
 		iOut, iPan, iRecPan, iErr := officialCallSafe(lib.fn, officialMangiucugnaInval)
 		iWall := time.Since(iStart)

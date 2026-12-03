@@ -83,7 +83,6 @@ func validWithMaxDepth(src []byte, maxDepth int) bool {
 		return false
 	}
 
-	// O(1) trailing closer check rejects truncated streams before scanning the body.
 	switch src[i] {
 	case '{', '[', '"':
 		end := n - 1
@@ -174,7 +173,6 @@ func validWithMaxDepth(src []byte, maxDepth int) bool {
 				}
 				return validDeep(src, i, stack, depth, maxDepth)
 			}
-			// Fast SWAR nested numeric-tuple array automaton (e.g. GeoJSON [[lon,lat],...]).
 			if depth > 0 && stack&1 == 0 && i+24 <= n {
 				if nb := src[i+1]; nb == '-' || nb-'0' <= 9 {
 					pos, closed := scanCoordArraySWAR(src, i)
@@ -891,8 +889,6 @@ func hasNewline(src []byte, start, end int) bool {
 	return false
 }
 
-// scanOneValidValue validates a single RFC 8259 JSON value starting at src[i] within
-// depth limit <= 64 and returns the byte index right after the value, or -1 if invalid/deep.
 func scanOneValidValue(src []byte, i, limit int) int {
 	n := len(src)
 	var stack uint64
@@ -1152,7 +1148,7 @@ func tryFastNDJSONSWAR(dst, src []byte, wantStr bool, firstEnd, i, maxDepth int)
 	}
 
 	clearAVXUpperBits()
-	needed := n + totalCommas + 4 // "[\n" + totalCommas*',' + "\n]"
+	needed := n + totalCommas + 4
 	var out []byte
 	var pos int
 	if dst == nil {
@@ -1486,10 +1482,6 @@ func tryFastDeepSWAR(dst, src []byte, srcStr string, wantStr bool, i int, stack 
 	}
 }
 
-// scanCoordArraySWAR validates consecutive nested numeric sub-arrays `[num,num,...],[num,num,...],...`
-// using hoisted 64-bit SWAR digit masks. Caller guarantees src[i] == '[' and depth < maxDepth.
-// Returns (pos, true) when positioned right after the last valid ']', or (pos, false) when
-// positioned at an unparsed '[' for the caller's main loop to handle.
 func scanCoordArraySWAR(src []byte, i int) (int, bool) {
 	n := len(src)
 	//nolint:gosec // read-only base pointer bounded by explicit length checks below
@@ -1683,8 +1675,6 @@ func scanValidStringOrEOFSWAR(src []byte, i int) (int, strScanKind) {
 	c80 := swarHigh8
 
 	for {
-		// Hierarchical 16B+16B SWAR loop with branchless word selection and
-		// bounds-check-free 64-bit BSF draining (zero IMUL tax on short strings).
 		for i+16 <= n {
 			w0 := loadU64LEPtr(base, i)
 			w1 := loadU64LEPtr(base, i+8)
@@ -1816,7 +1806,6 @@ func scanValidStringOrEOFSWAR(src []byte, i int) (int, strScanKind) {
 		if b < 0x20 {
 			return -1, strInvalid
 		}
-		// Fast 6-byte SWAR loop for consecutive 3-byte UTF-8 (0xE1..0xEC: CJK/Hiragana/Katakana/Hangul).
 		if b-0xE1 <= 0x0B {
 			for i+8 <= n {
 				w := loadU64LEPtr(base, i)

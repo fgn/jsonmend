@@ -114,10 +114,6 @@ func tryFastValidOrTruncatedSIMD(dst, src []byte, srcStr string, wantStr bool, m
 	return tryFastAVX2(dst, src, srcStr, wantStr, maxDepth, hint)
 }
 
-// validAVX2 validates src using a zero-spill 64-byte AVX2 two-stage engine fused with:
-//   - zero-VPSHUFB string-interior + closing-quote jump (multiline prose champion),
-//   - branchless 64B Keiser-Lemire UTF-8 validation (CJK/emoji champion),
-//   - bit-parallel 64B VPSHUFB+VPSADBW numeric-array DFA (GeoJSON coordinate champion).
 func validAVX2(src []byte, maxDepth int) (ok, handled bool) {
 	n := len(src)
 	//nolint:gosec // bounded by explicit n >= 64 and blockStart+64 <= n checks
@@ -152,8 +148,6 @@ loadConsts:
 
 outerValidLoop:
 	for blockStart+64 <= n {
-		// Tight string-interior AVX2 loop: VPTEST on clean 64B blocks (0 VPMOVMSKB)
-		// and unified 2-VPMOVMSKB drain for escapes/quotes/UTF-8 (3x less Port 0 pressure).
 		if prevInString != 0 {
 			if prevHigh != 0 {
 				goto callKeiserStrValid
@@ -584,7 +578,7 @@ outerValidLoop:
 
 			case stVal:
 
-			default: // stDone
+			default:
 				return false, true
 			}
 
@@ -871,7 +865,6 @@ outerValidLoop:
 		blockStart += 64
 	}
 
-	// Inlined <64B tail reuses YMM constants already pinned in registers.
 	if blockStart < n {
 		rem := n - blockStart
 		shift := uint((64 - rem) & 63)
@@ -986,7 +979,6 @@ outerValidLoop:
 					if next < 0 {
 						return false, true
 					}
-					// Verify all continuation bytes stayed inside stringBody.
 					for cPos := pos + 1; cPos < next; cPos++ {
 						if byteAt(base, cPos) == '"' {
 							return false, true
@@ -1280,9 +1272,6 @@ callNumArrValid:
 	}
 }
 
-// tryFastAVX2 runs the zero-spill 64B AVX2 engine for Repair / AppendRepair,
-// handling valid JSON, mid-stream truncations (with concatstring2 zero-zeroing for strings),
-// valid NDJSON, and recording exact resumeHint positions for bulk-prefix commit on fallback.
 func tryFastAVX2(dst, src []byte, srcStr string, wantStr bool, maxDepth int, hint *resumeHint) ([]byte, string, fastScanStatus, bool) {
 	n := len(src)
 	//nolint:gosec // bounded by explicit n >= 64 and blockStart+64 <= n checks
@@ -1321,8 +1310,6 @@ loadConsts:
 
 outerFastLoop:
 	for blockStart+64 <= n {
-		// Tight string-interior AVX2 loop: VPTEST on clean 64B blocks (0 VPMOVMSKB)
-		// and unified 2-VPMOVMSKB drain for escapes/quotes/UTF-8 (3x less Port 0 pressure).
 		if prevInString != 0 {
 			if prevHigh != 0 {
 				goto callKeiserStrFast
@@ -1808,7 +1795,7 @@ outerFastLoop:
 
 			case stVal:
 
-			default: // stDone: check valid NDJSON handoff
+			default:
 				if maxObservedDepth < maxDepth {
 					wsStart := pos
 					hasNL := false
@@ -2160,7 +2147,6 @@ outerFastLoop:
 		blockStart += 64
 	}
 
-	// Inlined <64B tail reuses YMM constants already pinned in registers.
 	if blockStart < n {
 		rem := n - blockStart
 		shift := uint((64 - rem) & 63)
@@ -2537,7 +2523,7 @@ outerFastLoop:
 					return nil, "", fastFallback, true
 				}
 
-			default: // stDone
+			default:
 				if maxObservedDepth < maxDepth {
 					wsStart := pos
 					hasNL := false
@@ -2650,11 +2636,11 @@ callNumArrFast:
 			case numArrTruncatedWS:
 				outB, outS, fst := emitTruncatedAny(dst, src, srcStr, wantStr, endPos, "", endPos, n, stack0, stack1, ov, endDepth)
 				return outB, outS, fst, true
-			default: // numArrTruncatedComma
+			default:
 				outB, outS, fst := emitTruncatedAny(dst, src, srcStr, wantStr, endPos, "", endPos+1, n, stack0, stack1, ov, endDepth)
 				return outB, outS, fst, true
 			}
-		default: // numArrInvalid
+		default:
 			if endDepth <= 128 {
 				clearArrayRangeBits(&stack0, &stack1, depth, endDepth)
 				recordSIMDHint(hint, endPos, stack0, stack1, endDepth)

@@ -328,14 +328,12 @@ func TestUpstreamParityEdgeCases(t *testing.T) {
 		input string
 		want  string
 	}{
-		// Smarter-than-upstream bracket safety: never corrupt closed strings before container closer
 		{"array_single_quoted_open_bracket", `[ '[' ]`, `[ "[" ]`},
 		{"array_tight_single_quoted_open_bracket", `['[']`, `["["]`},
 		{"object_unquoted_key_open_brace", `{a: "{"}`, `{"a": "{"}`},
 		{"object_single_quoted_open_brace", `{a: '{'}`, `{"a": "{"}`},
 		{"array_object_open_brace", `[{a: "{"}]`, `[{"a": "{"}]`},
 
-		// Inner quotes before closing brackets and trailing end quote
 		{"height_parens", `{ "height": "(5'3")" }`, `{ "height": "(5'3\")" }`},
 		{"trailing_double_quote", `"The TV is 72""`, `"The TV is 72\""`},
 		{"trailing_double_quote_in_obj", `{"tv": "The TV is 72""}`, `{"tv": "The TV is 72\""}`},
@@ -345,7 +343,6 @@ func TestUpstreamParityEdgeCases(t *testing.T) {
 		{"missing_colon_mismatched_single", `{"a" '}`, `{"a": ""}`},
 		{"inner_quote_before_bracket_at_end", `{"a": "the list [1, 2"]"}`, `{"a": "the list [1, 2\"]"}`},
 
-		// Leading-decimal numbers, ellipsis safety, and raw leading-zero quoting
 		{"leading_dot_3", `.3`, `0.3`},
 		{"neg_leading_dot_3", `-.3`, `-0.3`},
 		{"bare_dot", `.`, `0.0`},
@@ -363,7 +360,6 @@ func TestUpstreamParityEdgeCases(t *testing.T) {
 		{"dot_before_exp", `2.e3`, `2.0e3`},
 		{"bare_dot_exp", `.e3`, `0.0e3`},
 
-		// HTML entity-quoted strings and strict scoping
 		{"entity_upper_hex_double", `&#X22;hello&#X22;`, `"hello"`},
 		{"entity_dec_single", `&#39;hello&#39;`, `"hello"`},
 		{"entity_hex_single", `&#x27;hello&#x27;`, `"hello"`},

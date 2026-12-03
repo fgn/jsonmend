@@ -154,7 +154,6 @@ func TestValidRFC8259Preservation(t *testing.T) {
 		{"valid_single_quote_in_string", `"It's working"`},
 		{"valid_double_backslash", `"Double\\backslash"`},
 		{"valid_unicode_hello", `"\u0048\u0065\u006c\u006c\u006f"`},
-		// Critical bug fixes over kaptinlin/jsonrepair:
 		{"comma_at_end_of_array_string", `["hello,"]`},
 		{"comma_at_end_of_multiple_array_strings", `["hello,","world,"]`},
 		{"no_filepath_corruption_hello_newline", `{"msg": "Hello\nWorld\tTest"}`},
@@ -336,7 +335,6 @@ func TestUnquotedStringsURLsAndNumbers(t *testing.T) {
 		input string
 		want  string
 	}{
-		// Unquoted strings and keys
 		{"unquoted_word", `abc`, `"abc"`},
 		{"unquoted_phrase", `hello world`, `"hello world"`},
 		{"unquoted_multi_space", `hello   world`, `"hello   world"`},
@@ -356,7 +354,6 @@ func TestUnquotedStringsURLsAndNumbers(t *testing.T) {
 		{"unquoted_mixed_num", `foo 2 bar`, `"foo 2 bar"`},
 		{"unquoted_val_with_bang", `{greeting: hello world!}`, `{"greeting": "hello world!"}`},
 		{"unquoted_val_next_line_key", "{greeting: hello world\nnext: \"line\"}", "{\"greeting\": \"hello world\",\n\"next\": \"line\"}"},
-		// URLs (unquoted and missing end quote)
 		{"url_https_root", `https://www.example.com/`, `"https://www.example.com/"`},
 		{"url_https_obj", `{url:https://www.example.com/}`, `{"url":"https://www.example.com/"}`},
 		{"url_https_obj_next", `{url:https://www.example.com/,"id":2}`, `{"url":"https://www.example.com/","id":2}`},
@@ -375,7 +372,6 @@ func TestUnquotedStringsURLsAndNumbers(t *testing.T) {
 		{"url_missing_end_obj_next", `{"url":"https://www.example.com/,"id":2}`, `{"url":"https://www.example.com/","id":2}`},
 		{"url_missing_end_arr", `["https://www.example.com/]`, `["https://www.example.com/"]`},
 		{"url_missing_end_arr_next", `["https://www.example.com/,2]`, `["https://www.example.com/",2]`},
-		// Invalid numbers and UUIDs
 		{"invalid_num_es2020", `ES2020`, `"ES2020"`},
 		{"invalid_num_semver", `0.0.1`, `"0.0.1"`},
 		{"invalid_num_uuid", `746de9ad-d4ff-4c66-97d7-00a92ad46967`, `"746de9ad-d4ff-4c66-97d7-00a92ad46967"`},
@@ -385,7 +381,6 @@ func TestUnquotedStringsURLsAndNumbers(t *testing.T) {
 		{"invalid_num_spaced_arr", `[2 0.0.1 2]`, `[2, "0.0.1 2"]`},
 		{"invalid_num_exp_dot", `2e3.4`, `"2e3.4"`},
 		{"iso_date_unquoted", `{"date":2024-10-18T18:35:22.229Z}`, `{"date":"2024-10-18T18:35:22.229Z"}`},
-		// Leading zeros
 		{"leading_zero_int", `0789`, `"0789"`},
 		{"leading_zero_many", `000789`, `"000789"`},
 		{"leading_zero_frac", `001.2`, `"001.2"`},
@@ -395,7 +390,6 @@ func TestUnquotedStringsURLsAndNumbers(t *testing.T) {
 		{"leading_zero_neg", `-0789`, `"-0789"`},
 		{"leading_zero_neg_arr", `[-0789]`, `["-0789"]`},
 		{"leading_zero_neg_obj", `{value:-0789}`, `{"value":"-0789"}`},
-		// Truncated numbers
 		{"trunc_num_dot", `2.`, `2.0`},
 		{"trunc_num_exp", `2e`, `2e0`},
 		{"trunc_num_exp_plus", `2e+`, `2e+0`},
@@ -450,23 +444,19 @@ func TestCommentsWhitespaceAndControlChars(t *testing.T) {
 		input string
 		want  string
 	}{
-		// Block comments
 		{"block_before", "/* foo */ {}", " {}"},
 		{"block_after", "{} /* foo */ ", "{}  "},
 		{"block_unclosed", "{} /* foo ", "{} "},
 		{"block_multiline", "\n/* foo */\n{}", "\n\n{}"},
 		{"block_between_fields", `{"a":"foo",/*hello*/"b":"bar"}`, `{"a":"foo","b":"bar"}`},
 		{"block_before_bool", `{"flag":/*boolean*/true}`, `{"flag":true}`},
-		// Line comments
 		{"line_after", "{} // comment", "{} "},
 		{"line_between_fields", "{\n\"a\":\"foo\",//hello\n\"b\":\"bar\"\n}", "{\n\"a\":\"foo\",\n\"b\":\"bar\"\n}"},
-		// Comments after strings containing delimiters
 		{"comment_after_arr_str", `["a"/* foo */]`, `["a"]`},
 		{"comment_after_arr_parens", `["(a)"/* foo */]`, `["(a)"]`},
 		{"comment_after_arr_bracket", `["a]"/* foo */]`, `["a]"]`},
 		{"comment_after_obj_str", `{"a":"b"/* foo */}`, `{"a":"b"}`},
 		{"comment_after_obj_parens", `{"a":"(b)"/* foo */}`, `{"a":"(b)"}`},
-		// Special Unicode whitespace
 		{"ws_nbsp", "{\"a\":\u00a0\"foo\u00a0bar\"}", "{\"a\": \"foo\u00a0bar\"}"},
 		{"ws_mongolian", "{\"a\":\u180e\"foo\"}", `{"a": "foo"}`},
 		{"ws_zwsp", "{\"a\":\u200b\"foo\"}", `{"a": "foo"}`},
@@ -474,7 +464,6 @@ func TestCommentsWhitespaceAndControlChars(t *testing.T) {
 		{"ws_mmsp", "{\"a\":\u205f\"foo\"}", `{"a": "foo"}`},
 		{"ws_ideographic", "{\"a\":\u3000\"foo\"}", `{"a": "foo"}`},
 		{"ws_bom", "{\"a\":\ufeff\"foo\"}", `{"a": "foo"}`},
-		// Raw standard control characters always escaped
 		{"ctrl_backspace", "\"hello\bworld\"", `"hello\bworld"`},
 		{"ctrl_formfeed", "\"hello\fworld\"", `"hello\fworld"`},
 		{"ctrl_newline", "\"hello\nworld\"", `"hello\nworld"`},
@@ -502,7 +491,6 @@ func TestEllipsisCommasColonsAndStructure(t *testing.T) {
 		input string
 		want  string
 	}{
-		// Ellipsis in arrays
 		{"arr_ellipsis_end", `[1,2,3,...]`, `[1,2,3]`},
 		{"arr_ellipsis_spaced", `[1, 2, 3, ... ]`, `[1, 2, 3  ]`},
 		{"arr_ellipsis_comments", `[1,2,3,/*comment1*/.../*comment2*/]`, `[1,2,3]`},
@@ -513,7 +501,6 @@ func TestEllipsisCommasColonsAndStructure(t *testing.T) {
 		{"arr_ellipsis_start_space", `[..., 7,8,9]`, `[ 7,8,9]`},
 		{"arr_ellipsis_only", `[...]`, `[]`},
 		{"arr_ellipsis_only_spaced", `[ ... ]`, `[  ]`},
-		// Ellipsis in objects
 		{"obj_ellipsis_end", `{"a":2,"b":3,...}`, `{"a":2,"b":3}`},
 		{"obj_ellipsis_comments", `{"a":2,"b":3,/*comment1*/.../*comment2*/}`, `{"a":2,"b":3}`},
 		{"obj_ellipsis_multiline", "{\n  \"a\":2,\n  \"b\":3,\n  /*comment1*/.../*comment2*/\n}", "{\n  \"a\":2,\n  \"b\":3\n  \n}"},
@@ -522,14 +509,12 @@ func TestEllipsisCommasColonsAndStructure(t *testing.T) {
 		{"obj_ellipsis_middle", `{"a":2,"b":3,...,"z":26}`, `{"a":2,"b":3,"z":26}`},
 		{"obj_ellipsis_only", `{...}`, `{}`},
 		{"obj_ellipsis_only_spaced", `{ ... }`, `{  }`},
-		// Leading commas
 		{"arr_leading_comma_comments", `[/* a */,/* b */1,2,3]`, `[1,2,3]`},
 		{"arr_leading_comma_spaced", `[ , 1,2,3]`, `[  1,2,3]`},
 		{"obj_leading_comma", `{,"message": "hi"}`, `{"message": "hi"}`},
 		{"obj_leading_comma_comments", `{/* a */,/* b */"message": "hi"}`, `{"message": "hi"}`},
 		{"obj_leading_comma_space_before", `{ ,"message": "hi"}`, `{ "message": "hi"}`},
 		{"obj_leading_comma_space_after", `{, "message": "hi"}`, `{ "message": "hi"}`},
-		// Trailing commas
 		{"arr_trailing_comma", `[1,2,3,]`, `[1,2,3]`},
 		{"arr_trailing_comma_nl", "[1,2,3,\n]", "[1,2,3\n]"},
 		{"arr_trailing_comma_spaces_nl", "[1,2,3,  \n  ]", "[1,2,3  \n  ]"},
@@ -545,7 +530,6 @@ func TestEllipsisCommasColonsAndStructure(t *testing.T) {
 		{"root_trailing_comma_num_spaces", `4 , `, `4  `},
 		{"root_trailing_comma_obj2", `{"a":2},`, `{"a":2}`},
 		{"root_trailing_comma_arr", `[1,2,3],`, `[1,2,3]`},
-		// Missing commas
 		{"arr_missing_comma_objs", `{"array": [{}{}]}`, `{"array": [{},{}]}`},
 		{"arr_missing_comma_objs_space", `{"array": [{} {}]}`, `{"array": [{}, {}]}`},
 		{"arr_missing_comma_objs_nl", "{\"array\": [{}\n{}]}", "{\"array\": [{},\n{}]}"},
@@ -559,7 +543,6 @@ func TestEllipsisCommasColonsAndStructure(t *testing.T) {
 		{"obj_comma_after_return", "{\n  \"firstName\": \"John\"\n  ,  lastName: Smith", "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Smith\"}"},
 		{"combo_missing_arr_unquoted", "{\"array\": [\na\nb\n]}", "{\"array\": [\n\"a\",\n\"b\"\n]}"},
 		{"combo_missing_arr_mixed", "[a,b\nc]", "[\"a\",\"b\",\n\"c\"]"},
-		// Missing colons
 		{"missing_colon_str", `{"a" "b"}`, `{"a": "b"}`},
 		{"missing_colon_num", `{"a" 2}`, `{"a": 2}`},
 		{"missing_colon_true", `{"a" true}`, `{"a": true}`},
@@ -572,11 +555,9 @@ func TestEllipsisCommasColonsAndStructure(t *testing.T) {
 		{"missing_colon_smart_both", `{“a” “b”}`, `{"a": "b"}`},
 		{"missing_colon_unquoted_key_single", `{a 'b'}`, `{"a": "b"}`},
 		{"missing_colon_unquoted_key_smart", `{a “b”}`, `{"a": "b"}`},
-		// Missing object values
 		{"missing_val_close", `{"a":}`, `{"a":null}`},
 		{"missing_val_comma", `{"a":,"b":2}`, `{"a":null,"b":2}`},
 		{"missing_val_eof", `{"a":`, `{"a":null}`},
-		// Missing / redundant closing braces & brackets
 		{"missing_close_obj_empty", `{`, `{}`},
 		{"missing_close_obj_kv", `{"a":2`, `{"a":2}`},
 		{"missing_close_obj_trailing_comma", `{"a":2,`, `{"a":2}`},
@@ -944,7 +925,6 @@ func TestSentinelErrorsAndErrorType(t *testing.T) {
 		{"invalid_unicode_ndjson_tail", "1\n\"\\uZ000\"", jsonmend.ErrInvalidUnicode, 3},
 		{"invalid_ctrl_nul", "\"abc\u0000\"", jsonmend.ErrInvalidCharacter, 4},
 		{"invalid_ctrl_unit_sep", "\"abc\u001f\"", jsonmend.ErrInvalidCharacter, 4},
-		// Byte-offset check with 3-byte UTF-8 rune ("★" = 3 bytes, followed by '{' at byte 9).
 		{"utf8_byte_offset", `{"★":1}{}`, jsonmend.ErrUnexpectedCharacter, 9},
 	}
 
@@ -1014,19 +994,16 @@ func TestMaxDepthBoundaries(t *testing.T) {
 				t.Run(dc.name, func(t *testing.T) {
 					t.Parallel()
 
-					// Exact limit with scalar leaf (closed and truncated).
 					for _, closed := range []bool{true, false} {
 						input, want := dc.build(cfg.limit, closed)
 						assertRepairWithOptions(t, cfg.opts, input, want)
 					}
 
-					// Exceeding limit by 1 with scalar leaf (closed and truncated).
 					for _, closed := range []bool{true, false} {
 						input, _ := dc.build(cfg.limit+1, closed)
 						assertRepairError(t, cfg.opts, input, jsonmend.ErrMaxDepthExceeded, dc.exceededPosition(cfg.limit))
 					}
 
-					// Empty inner container at exact limit vs limit+1.
 					if dc.empty != "" {
 						okEmpty := dc.buildEmpty(cfg.limit)
 						assertRepairWithOptions(t, cfg.opts, okEmpty, okEmpty)
@@ -1118,14 +1095,12 @@ func TestMaxDepthBoundaries(t *testing.T) {
 func TestLinearUnwindingTrailingWhitespaceDoS(t *testing.T) {
 	t.Parallel()
 
-	// Exactness across small and deferred (>32-byte heldWS) trailing whitespace.
 	ws64 := strings.Repeat(" ", 64)
 	assertRepair(t, strings.Repeat("[", 5)+strings.Repeat(" ", 4), "[[[[[]]]]]    ")
 	assertRepair(t, strings.Repeat("[", 5)+ws64, "[[[[[]]]]]"+ws64)
 	assertRepair(t, strings.Repeat("[", 5)+ws64+"}", "[[[[[]]]]]"+ws64)
 	assertRepair(t, strings.Repeat("{a:", 5)+"1"+ws64, strings.Repeat(`{"a":`, 5)+"1"+strings.Repeat("}", 5)+ws64)
 
-	// Prefix preservation when heldWS path activates in AppendRepair.
 	prefix := []byte("KEEP_PREFIX:")
 	dst := make([]byte, len(prefix), len(prefix)+128)
 	copy(dst, prefix)
@@ -1137,7 +1112,6 @@ func TestLinearUnwindingTrailingWhitespaceDoS(t *testing.T) {
 		t.Fatalf("AppendRepair heldWS corrupted prefix or output: %q", out)
 	}
 
-	// O(n) wall-time regression for deep unclosed containers + 100KB trailing whitespace.
 	const (
 		deep   = 9999
 		wsLen  = 100000
@@ -1186,7 +1160,6 @@ func TestLinearUnwindingTrailingWhitespaceDoS(t *testing.T) {
 		})
 	}
 
-	// O(n) wall-time regression for ExtractJSON fence-comment and repeated-fence inputs.
 	extractCases := []struct {
 		name  string
 		input string
@@ -1432,8 +1405,6 @@ func TestValidMatchesStdlib(t *testing.T) {
 		})
 	}
 
-	// RFC 3629 invalid UTF-8 byte sequences inside JSON strings must be rejected by Valid
-	// and sanitized into valid UTF-8 RFC 8259 JSON by Repair.
 	invalidUTF8 := []struct {
 		name string
 		src  []byte
@@ -1474,7 +1445,6 @@ func TestValidMatchesStdlib(t *testing.T) {
 func TestSWARLaneBoundaries(t *testing.T) {
 	t.Parallel()
 
-	// Exercise all 8-byte SWAR lane alignments (offsets 0..15) for Valid and Repair.
 	t.Run("valid_string_lanes", func(t *testing.T) {
 		t.Parallel()
 
@@ -1669,7 +1639,6 @@ func TestRepairBytesNonAliasing(t *testing.T) {
 				t.Fatalf("RepairBytes(%q) = %q, want %q", tc.input, string(out), tc.want)
 			}
 
-			// Mutating src must not mutate out.
 			for i := range src {
 				src[i] = 'X'
 			}
@@ -1677,7 +1646,6 @@ func TestRepairBytesNonAliasing(t *testing.T) {
 				t.Fatalf("RepairBytes output aliased src: got %q after mutating src", string(out))
 			}
 
-			// Mutating out must not mutate a fresh src.
 			src2 := []byte(tc.input)
 			out2, err := jsonmend.RepairBytes(src2)
 			if err != nil {
@@ -1918,7 +1886,6 @@ func TestSIMDLaneBoundariesAndTruncatedFastPath(t *testing.T) {
 					if err != nil || out != string(src) {
 						t.Fatalf("Repair(valid token=%s pad=%d) = (%q, %v)", tok.name, pad, out, err)
 					}
-					// Truncated mid-string across all 32-byte SIMD lane offsets
 					trunc := string(src[:len(src)-2])
 					outT, errT := jsonmend.Repair(trunc)
 					if errT != nil || outT != string(src) {
@@ -1928,7 +1895,6 @@ func TestSIMDLaneBoundariesAndTruncatedFastPath(t *testing.T) {
 			}
 		}
 
-		// Single-quoted SIMD lane boundaries (0..39)
 		escOpts := jsonmend.Options{EscapeControlChars: true}
 		singleTokens := []struct {
 			name string
@@ -2011,7 +1977,6 @@ func TestSIMDLaneBoundariesAndTruncatedFastPath(t *testing.T) {
 	t.Run("simd_64byte_two_stage_boundaries_and_ndjson", func(t *testing.T) {
 		t.Parallel()
 
-		// Sweep straddling tokens across all 64-byte block boundaries (offsets 0..79).
 		scalarTokens := []struct {
 			raw   string
 			valid bool
@@ -2046,7 +2011,6 @@ func TestSIMDLaneBoundariesAndTruncatedFastPath(t *testing.T) {
 					if err != nil || out != s {
 						t.Fatalf("Repair(64B valid tok=%s pad=%d) = (%q, %v)", tok.raw, pad, out, err)
 					}
-					// Also test >=64B truncated EOF states across offsets
 					trunc := s[:len(s)-1]
 					outT, errT := jsonmend.Repair(trunc)
 					if errT != nil || !json.Valid([]byte(outT)) {
@@ -2056,7 +2020,6 @@ func TestSIMDLaneBoundariesAndTruncatedFastPath(t *testing.T) {
 			}
 		}
 
-		// Bitset container stack boundaries at depths 63, 64, 65, 127, 128, 129, 200 (closed & truncated).
 		for _, d := range []int{63, 64, 65, 127, 128, 129, 200} {
 			var openB, closeB strings.Builder
 			for level := range d {
@@ -2068,7 +2031,6 @@ func TestSIMDLaneBoundariesAndTruncatedFastPath(t *testing.T) {
 					closeB.WriteByte(']')
 				}
 			}
-			// Reverse closers
 			cls := []byte(closeB.String())
 			for l, r := 0, len(cls)-1; l < r; l, r = l+1, r-1 {
 				cls[l], cls[r] = cls[r], cls[l]
@@ -2080,7 +2042,6 @@ func TestSIMDLaneBoundariesAndTruncatedFastPath(t *testing.T) {
 			assertRepair(t, openB.String()+"1", validDoc)
 		}
 
-		// Fast-path valid NDJSON > 1024 lines (tests stack chunk overflow loop + AppendRepair 0-alloc).
 		var ndIn, ndWant strings.Builder
 		ndWant.WriteString("[\n")
 		const lines = 1100
