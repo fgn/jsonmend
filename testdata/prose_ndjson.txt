@@ -1,0 +1,3 @@
+{"section": "Summary", "text": "Traffic steady since yesterday.\nRecent deploy completed cleanly.\nSee public/summary.txt"}
+{"section": "Configuration", "text": "Pool 10 req/s\n- 2x/req retry policy\n- History without regressions"}
+{"section": "Next Steps", "text": "Follow up in 1 week.\n- Soak run 1x/week\n- Report via temp/export.txt"}

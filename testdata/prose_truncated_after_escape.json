@@ -1,0 +1,3 @@
+{
+  "History": "Relevant history of cluster scaling.\nRecent benchmark passed without regressions.\n",
+  "Next Steps": "- Worker pool: 10 req/s\n- Retries: 2x/req with jitter\n- Save report to public/plan.txt\n

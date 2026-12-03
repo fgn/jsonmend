@@ -1,0 +1,7 @@
+{
+  "Summary": "Service reported elevated latency over the past 3 hours.\nRecent deploy adjusted pool sizing; history shows stable baseline.\nSee attachment public/notes.txt for previous traces.",
+  "History": "2023: Migrated storage cluster\n2024: Added read replicas (zero downtime)\nRelevant history: no regression alerts.\nExport archived under C:\\notes\\archive.txt.",
+  "Configuration": "- Worker pool: 10 req/s\n- Retries: 2x/req with jitter (100 ms/step)\n- Cache TTL: 500 ms/key, recent update\n- Batch flush: 1000 ops max (4x/sec)",
+  "Telemetry": "CPU 25/80 cores | Load 7.4 | Temp. 37.2 \u00b0C\nSaturation 98% without O₂ throttling; nodes healthy.\nMetrics snapshot for shard\/replica without errors.",
+  "Next Steps": "- Wait for soak test and review graphs.\n- Follow up in 2 weeks (\"release review\").\n- Attach report public/release.pdf to ticket."
+}

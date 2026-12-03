@@ -1,0 +1,16 @@
+Here is the structured release summary based on the deployment log:
+
+```json
+{
+  // Summary of the deployment
+  Summary: 'Service handles 10 req/s\n- 2x/req retry policy\n- recent update per history',
+  "Configuration": "Pool 10 req/s\n- 2x/req\n- see public/config.txt", /* verify limits */
+  "History": "Clean\nNo open regressions",
+  "Next Steps": "Follow up in 2 weeks\n- benchmark report via local/bench.txt",
+  verified: True,
+  pending_review: False,
+  extra_note: None,
+}
+```
+
+Let me know if you need any changes.

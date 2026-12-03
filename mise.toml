@@ -1,0 +1,104 @@
+[tools]
+go = "1.27.4"
+golangci-lint = "2.15.0"
+
+[env]
+GOTOOLCHAIN = "local"
+
+[tasks.format]
+alias = "fmt"
+description = "Format Go source files across root and bench modules"
+run = [
+  "gofmt -w -s .",
+  "golangci-lint fmt ./...",
+  "cd bench && golangci-lint fmt ./...",
+]
+
+[tasks."format:check"]
+description = "Verify Go formatting without modifying files"
+run = [
+  "test -z \"$(gofmt -l .)\"",
+  "golangci-lint fmt --diff ./...",
+  "cd bench && golangci-lint fmt --diff ./...",
+]
+
+[tasks.lint]
+description = "Run go vet and golangci-lint (SWAR and GOEXPERIMENT=simd) across root and bench"
+run = [
+  "go vet ./...",
+  "GOEXPERIMENT=simd go vet ./...",
+  "golangci-lint run ./...",
+  "GOEXPERIMENT=simd golangci-lint run ./...",
+  "cd bench && go vet ./... && GOEXPERIMENT=simd go vet ./... && golangci-lint run --config ../.golangci.yml ./...",
+]
+
+[tasks.test]
+description = "Run race + checkptr test suite (SWAR and GOEXPERIMENT=simd) plus bench tests"
+run = [
+  "go test -race -gcflags=all=-d=checkptr -count=1 ./...",
+  "GOEXPERIMENT=simd go test -race -gcflags=all=-d=checkptr -count=1 ./...",
+  "cd bench && CGO_ENABLED=0 go test -count=1 ./...",
+  "cd bench && CGO_ENABLED=0 GOEXPERIMENT=simd go test -count=1 ./...",
+]
+
+[tasks."test:quick"]
+description = "Run fast unit tests without race detector (SWAR and GOEXPERIMENT=simd)"
+run = [
+  "go test -count=1 ./...",
+  "GOEXPERIMENT=simd go test -count=1 ./...",
+]
+
+[tasks."test:cross"]
+description = "Verify CGO_ENABLED=0 cross-compilation (amd64 SWAR/SIMD, arm64, s390x) and zero .s files"
+run = [
+  "test \"$(find . -name '*.s' | wc -l)\" -eq 0",
+  "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build ./...",
+  "CGO_ENABLED=0 GOEXPERIMENT=simd GOOS=linux GOARCH=amd64 go build ./...",
+  "CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build ./...",
+  "CGO_ENABLED=0 GOOS=linux GOARCH=s390x go build ./...",
+]
+
+[tasks.fuzz]
+description = "Run Go fuzzers (FuzzValid, FuzzRepair, FuzzAppendRepair) in SWAR and AVX2 modes (override with FUZZTIME=30s)"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+FUZZTIME="${FUZZTIME:-10s}"
+for target in FuzzValid FuzzRepair FuzzAppendRepair; do
+  echo "=== [SWAR] $target ($FUZZTIME) ==="
+  go test -run='^$' -fuzz="^${target}$" -fuzztime="$FUZZTIME" .
+  echo "=== [SIMD] $target ($FUZZTIME) ==="
+  GOEXPERIMENT=simd go test -run='^$' -fuzz="^${target}$" -fuzztime="$FUZZTIME" .
+done
+"""
+
+[tasks.bench]
+description = "Run AVX2 (GOEXPERIMENT=simd) benchmarks in bench/ (override BENCH, BENCHTIME, COUNT)"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+cd bench
+GOEXPERIMENT=simd go test -run='^$' -bench="${BENCH:-.}" -benchtime="${BENCHTIME:-250ms}" -count="${COUNT:-3}" -benchmem .
+"""
+
+[tasks."bench:swar"]
+description = "Run default pure-Go SWAR benchmarks in bench/ (override BENCH, BENCHTIME, COUNT)"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+cd bench
+go test -run='^$' -bench="${BENCH:-.}" -benchtime="${BENCHTIME:-250ms}" -count="${COUNT:-3}" -benchmem .
+"""
+
+[tasks."bench:shootout"]
+description = "Run verbose 3-way official external correctness shootout in bench/"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+cd bench
+GOEXPERIMENT=simd go test -v -count=1 -run='TestOfficialSuitesThreeWayShootout|TestKnownBugsHeadToHead' ./...
+"""
+
+[tasks.check]
+description = "Run all CI verification gates: format:check, lint, test, and test:cross"
+depends = ["format:check", "lint", "test", "test:cross"]

@@ -1,0 +1,1010 @@
+[
+  {
+    "file": "test_json_repair.py",
+    "line": 78,
+    "input": "\"a\": 1}",
+    "expected": "{\"a\": 1}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 130,
+    "input": "\"unterminated",
+    "expected": ""
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 158,
+    "input": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}",
+    "expected": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 162,
+    "input": "{\"employees\":[\"John\", \"Anna\", \"Peter\"]} ",
+    "expected": "{\"employees\": [\"John\", \"Anna\", \"Peter\"]}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 163,
+    "input": "{\"key\": \"value:value\"}",
+    "expected": "{\"key\": \"value:value\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 164,
+    "input": "{\"text\": \"The quick brown fox,\"}",
+    "expected": "{\"text\": \"The quick brown fox,\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 165,
+    "input": "{\"text\": \"The quick brown fox won't jump\"}",
+    "expected": "{\"text\": \"The quick brown fox won't jump\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 166,
+    "input": "{\"key\": \"\"",
+    "expected": "{\"key\": \"\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 167,
+    "input": "{\"key1\": {\"key2\": [1, 2, 3]}}",
+    "expected": "{\"key1\": {\"key2\": [1, 2, 3]}}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 168,
+    "input": "{\"key\": 12345678901234567890}",
+    "expected": "{\"key\": 12345678901234567890}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 169,
+    "input": "{\"key\": \"value\u263a\"}",
+    "expected": "{\"key\": \"value\\u263a\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 170,
+    "input": "{\"key\": \"value\\nvalue\"}",
+    "expected": "{\"key\": \"value\\nvalue\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 243,
+    "input": "[]{}",
+    "expected": "[]"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 244,
+    "input": "[]{\"key\":\"value\"}",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 245,
+    "input": "{\"key\":\"value\"}[1,2,3,True]",
+    "expected": "[{\"key\": \"value\"}, [1, 2, 3, true]]"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 250,
+    "input": "lorem ```json {\"key\":\"value\"} ``` ipsum ```json [1,2,3,True] ``` 42",
+    "expected": "[{\"key\": \"value\"}, [1, 2, 3, true]]"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 254,
+    "input": "[{\"key\":\"value\"}][{\"key\":\"value_after\"}]",
+    "expected": "[{\"key\": \"value_after\"}]"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 270,
+    "input": "\n         **Decision**: bla, bla (some clarification):\n\n        ```json\n        {\n          \"key\": \"value\"\n        }\n        ```\n        ",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_json_repair.py",
+    "line": 287,
+    "input": "\n        (1) Keep this note in the explanation.\n\n        ```json\n        {\n          \"key\": \"value\"\n        }\n        ```\n        ",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 11,
+    "input": "[[1\n\n]",
+    "expected": "[[1]]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 15,
+    "input": "[{]",
+    "expected": "[]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 16,
+    "input": "[",
+    "expected": "[]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 17,
+    "input": "[\"",
+    "expected": "[]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 18,
+    "input": "]",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 19,
+    "input": "[1, 2, 3,",
+    "expected": "[1, 2, 3]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 20,
+    "input": "[1, 2, 3, ...]",
+    "expected": "[1, 2, 3]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 21,
+    "input": "[1, 2, ... , 3]",
+    "expected": "[1, 2, 3]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 22,
+    "input": "[1, 2, '...', 3]",
+    "expected": "[1, 2, \"...\", 3]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 23,
+    "input": "[true, false, null, ...]",
+    "expected": "[true, false, null]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 24,
+    "input": "[\"a\" \"b\" \"c\" 1",
+    "expected": "[\"a\", \"b\", \"c\", 1]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 25,
+    "input": "{\"employees\":[\"John\", \"Anna\",",
+    "expected": "{\"employees\": [\"John\", \"Anna\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 26,
+    "input": "{\"employees\":[\"John\", \"Anna\", \"Peter",
+    "expected": "{\"employees\": [\"John\", \"Anna\", \"Peter\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 27,
+    "input": "{\"key1\": {\"key2\": [1, 2, 3",
+    "expected": "{\"key1\": {\"key2\": [1, 2, 3]}}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 28,
+    "input": "{\"key\": [\"value]}",
+    "expected": "{\"key\": [\"value\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 29,
+    "input": "[\"lorem \"ipsum\" sic\"]",
+    "expected": "[\"lorem \\\"ipsum\\\" sic\"]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 30,
+    "input": "{\"key1\": [\"value1\", \"value2\"}, \"key2\": [\"value3\", \"value4\"]}",
+    "expected": "{\"key1\": [\"value1\", \"value2\"], \"key2\": [\"value3\", \"value4\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 34,
+    "input": "{\"headers\": [\"A\", \"B\", \"C\"], \"rows\": [[\"r1a\", \"r1b\", \"r1c\"], [\"r2a\", \"r2b\", \"r2c\"], \"r3a\", \"r3b\", \"r3c\"], [\"r4a\", \"r4b\", \"r4c\"], [\"r5a\", \"r5b\", \"r5c\"]]}",
+    "expected": "{\"headers\": [\"A\", \"B\", \"C\"], \"rows\": [[\"r1a\", \"r1b\", \"r1c\"], [\"r2a\", \"r2b\", \"r2c\"], [\"r3a\", \"r3b\", \"r3c\"], [\"r4a\", \"r4b\", \"r4c\"], [\"r5a\", \"r5b\", \"r5c\"]]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 42,
+    "input": "{\"key\": [\"value\" \"value1\" \"value2\"]}",
+    "expected": "{\"key\": [\"value\", \"value1\", \"value2\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 43,
+    "input": "{\"key\": [\"lorem \"ipsum\" dolor \"sit\" amet, \"consectetur\" \", \"lorem \"ipsum\" dolor\", \"lorem\"]}",
+    "expected": "{\"key\": [\"lorem \\\"ipsum\\\" dolor \\\"sit\\\" amet, \\\"consectetur\\\" \", \"lorem \\\"ipsum\\\" dolor\", \"lorem\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 47,
+    "input": "{\"k\"e\"y\": \"value\"}",
+    "expected": "{\"k\\\"e\\\"y\": \"value\"}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 48,
+    "input": "[\"key\":\"value\"}]",
+    "expected": "[{\"key\": \"value\"}]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 49,
+    "input": "[\"key\":\"value\"]",
+    "expected": "[{\"key\": \"value\"}]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 50,
+    "input": "[ \"key\":\"value\"]",
+    "expected": "[{\"key\": \"value\"}]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 51,
+    "input": "[{\"key\": \"value\", \"key",
+    "expected": "[{\"key\": \"value\"}, [\"key\"]]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 52,
+    "input": "{'key1', 'key2'}",
+    "expected": "[\"key1\", \"key2\"]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 166,
+    "input": "[\"he said \"hi\" to me\", \"she said \"bye\" too\", \"the 12\" pipe\", \"ok\"]",
+    "expected": "[\"he said \", \"hi\\\" to me\\\"\", \"she said \", \"bye\\\" too\\\"\", \"the 12\", \"pipe\", \"ok\"]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 170,
+    "input": "{\"quotes\": [\"he said \"hi\" to me\", \"the 12\" pipe\"], \"next\": [\"a \"b\" c\"]}",
+    "expected": "{\"quotes\": [\"he said \", \"hi\\\" to me\\\"\", \"the 12\", \"pipe\"], \"next\": [\"a \\\"b\\\" c\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 191,
+    "input": "[\"value1\" value2\", \"value3\"]",
+    "expected": "[\"value1\", \"value2\", \"value3\"]"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 192,
+    "input": "{\"bad_one\":[\"Lorem Ipsum\", \"consectetur\" comment\" ], \"good_one\":[ \"elit\", \"sed\", \"tempor\"]}",
+    "expected": "{\"bad_one\": [\"Lorem Ipsum\", \"consectetur\", \"comment\"], \"good_one\": [\"elit\", \"sed\", \"tempor\"]}"
+  },
+  {
+    "file": "test_parse_array.py",
+    "line": 196,
+    "input": "{\"bad_one\": [\"Lorem Ipsum\",\"consectetur\" comment],\"good_one\": [\"elit\",\"sed\",\"tempor\"]}",
+    "expected": "{\"bad_one\": [\"Lorem Ipsum\", \"consectetur\", \"comment\"], \"good_one\": [\"elit\", \"sed\", \"tempor\"]}"
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 160,
+    "input": "/",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 161,
+    "input": "/* comment */ {\"key\": \"value\"}",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 162,
+    "input": "{ \"key\": { \"key2\": \"value2\" // comment }, \"key3\": \"value3\" }",
+    "expected": "{\"key\": {\"key2\": \"value2\"}}"
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 163,
+    "input": "{ \"key\": { \"key2\": \"value2\" // comment\n}, \"key3\": \"value3\" }",
+    "expected": "{\"key\": {\"key2\": \"value2\"}, \"key3\": \"value3\"}"
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 167,
+    "input": "{ \"key\": { \"key2\": \"value2\" # comment }, \"key3\": \"value3\" }",
+    "expected": "{\"key\": {\"key2\": \"value2\"}, \"key3\": \"value3\"}"
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 171,
+    "input": "{ \"key\": { \"key2\": \"value2\" /* comment */ }, \"key3\": \"value3\" }",
+    "expected": "{\"key\": {\"key2\": \"value2\"}, \"key3\": \"value3\"}"
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 175,
+    "input": "[ \"value\", /* comment */ \"value2\" ]",
+    "expected": "[\"value\", \"value2\"]"
+  },
+  {
+    "file": "test_parse_comment.py",
+    "line": 176,
+    "input": "{ \"key\": \"value\" /* comment",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 86,
+    "input": " - { \"test_key\": [\"test_value\", \"test_value2\"] }",
+    "expected": "{\"test_key\": [\"test_value\", \"test_value2\"]}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 89,
+    "input": "{\"key\": 1/3}",
+    "expected": "{\"key\": \"1/3\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 90,
+    "input": "{\"key\": .25}",
+    "expected": "{\"key\": 0.25}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 91,
+    "input": "{\"here\": \"now\", \"key\": 1/3, \"foo\": \"bar\"}",
+    "expected": "{\"here\": \"now\", \"key\": \"1/3\", \"foo\": \"bar\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 92,
+    "input": "{\"key\": 12345/67890}",
+    "expected": "{\"key\": \"12345/67890\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 93,
+    "input": "[105,12",
+    "expected": "[105, 12]"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 94,
+    "input": "{\"key\", 105,12,",
+    "expected": "{\"key\": \"105,12\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 95,
+    "input": "{\"key\": 1/3, \"foo\": \"bar\"}",
+    "expected": "{\"key\": \"1/3\", \"foo\": \"bar\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 96,
+    "input": "{\"key\": 10-20}",
+    "expected": "{\"key\": \"10-20\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 97,
+    "input": "{\"key\": 1.1.1}",
+    "expected": "{\"key\": \"1.1.1\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 98,
+    "input": "[- ",
+    "expected": "[]"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 99,
+    "input": "{\"key\": 1. }",
+    "expected": "{\"key\": 1.0}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 100,
+    "input": "{\"key\": 1e10 }",
+    "expected": "{\"key\": 10000000000.0}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 101,
+    "input": "{\"key\": 1e }",
+    "expected": "{\"key\": 1}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 102,
+    "input": "{\"key\": 1notanumber }",
+    "expected": "{\"key\": \"1notanumber\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 103,
+    "input": "{\"rowId\": 57eeeeb1-450b-482c-81b9-4be77e95dee2}",
+    "expected": "{\"rowId\": \"57eeeeb1-450b-482c-81b9-4be77e95dee2\"}"
+  },
+  {
+    "file": "test_parse_number.py",
+    "line": 107,
+    "input": "[1, 2notanumber]",
+    "expected": "[1, \"2notanumber\"]"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 16,
+    "input": "   {  }   ",
+    "expected": "{}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 17,
+    "input": "{",
+    "expected": "{}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 18,
+    "input": "}",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 19,
+    "input": "{\"",
+    "expected": "{}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 23,
+    "input": "{foo: [}",
+    "expected": "{\"foo\": []}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 24,
+    "input": "{\"\": \"value\"",
+    "expected": "{\"\": \"value\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 25,
+    "input": "{\"key\": \"v\"alue\"}",
+    "expected": "{\"key\": \"v\\\"alue\\\"\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 26,
+    "input": "{\"value_1\": true, COMMENT \"value_2\": \"data\"}",
+    "expected": "{\"value_1\": true, \"value_2\": \"data\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 27,
+    "input": "{\"value_1\": true, SHOULD_NOT_EXIST \"value_2\": \"data\" AAAA }",
+    "expected": "{\"value_1\": true, \"value_2\": \"data\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 31,
+    "input": "{\"\" : true, \"key2\": \"value2\"}",
+    "expected": "{\"\": true, \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 32,
+    "input": "{\"\"answer\"\":[{\"\"traits\"\":''Female aged 60+'',\"\"answer1\"\":\"\"5\"\"}]}",
+    "expected": "{\"answer\": [{\"traits\": \"Female aged 60+\", \"answer1\": \"5\"}]}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 36,
+    "input": "{ \"words\": abcdef\", \"numbers\": 12345\", \"words2\": ghijkl\" }",
+    "expected": "{\"words\": \"abcdef\", \"numbers\": 12345, \"words2\": \"ghijkl\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 40,
+    "input": "{\"number\": 1,\"reason\": \"According...\"\"ans\": \"YES\"}",
+    "expected": "{\"number\": 1, \"reason\": \"According...\", \"ans\": \"YES\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 44,
+    "input": "{ \"a\" : \"{ b\": {} }\" }",
+    "expected": "{\"a\": \"{ b\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 45,
+    "input": "{\"b\": \"xxxxx\" true}",
+    "expected": "{\"b\": \"xxxxx\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 46,
+    "input": "{\"key\": \"Lorem \"ipsum\" s,\"}",
+    "expected": "{\"key\": \"Lorem \\\"ipsum\\\" s,\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 47,
+    "input": "{\"lorem\": ipsum, sic, datum.\",}",
+    "expected": "{\"lorem\": \"ipsum, sic, datum.\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 48,
+    "input": "{\"lorem\": sic tamet. \"ipsum\": sic tamet, quick brown fox. \"sic\": ipsum}",
+    "expected": "{\"lorem\": \"sic tamet.\", \"ipsum\": \"sic tamet\", \"sic\": \"ipsum\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 52,
+    "input": "{\"lorem_ipsum\": \"sic tamet, quick brown fox. }",
+    "expected": "{\"lorem_ipsum\": \"sic tamet, quick brown fox.\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 56,
+    "input": "{\"key\":value, \" key2\":\"value2\" }",
+    "expected": "{\"key\": \"value\", \" key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 57,
+    "input": "{\"key\":value \"key2\":\"value2\" }",
+    "expected": "{\"key\": \"value\", \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 58,
+    "input": "{'text': 'words{words in brackets}more words'}",
+    "expected": "{\"text\": \"words{words in brackets}more words\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 62,
+    "input": "{text:words{words in brackets}}",
+    "expected": "{\"text\": \"words{words in brackets}\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 63,
+    "input": "{text:words{words in brackets}m}",
+    "expected": "{\"text\": \"words{words in brackets}m\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 64,
+    "input": "{\"key\": \"value, value2\"```",
+    "expected": "{\"key\": \"value, value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 65,
+    "input": "{\"key\": \"value}```",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 66,
+    "input": "{key:value,key2:value2}",
+    "expected": "{\"key\": \"value\", \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 67,
+    "input": "{\"key:\"value\"}",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 68,
+    "input": "{\"key:value}",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 69,
+    "input": "[{\"lorem\": {\"ipsum\": \"sic\"}, \"\"\"\" \"lorem\": {\"ipsum\": \"sic\"}]",
+    "expected": "[{\"lorem\": {\"ipsum\": \"sic\"}}, {\"lorem\": {\"ipsum\": \"sic\"}}]"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 73,
+    "input": "{ \"key\": [\"arrayvalue\"], [\"arrayvalue1\"], [\"arrayvalue2\"], \"key3\": \"value3\" }",
+    "expected": "{\"key\": [\"arrayvalue\", \"arrayvalue1\", \"arrayvalue2\"], \"key3\": \"value3\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 77,
+    "input": "{ \"key\": [[1, 2, 3], \"a\", \"b\"], [[4, 5, 6], [7, 8, 9]] }",
+    "expected": "{\"key\": [[1, 2, 3], \"a\", \"b\", [4, 5, 6], [7, 8, 9]]}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 81,
+    "input": "{ \"key\": [\"arrayvalue\"], \"key3\": \"value3\", [\"arrayvalue1\"] }",
+    "expected": "{\"key\": [\"arrayvalue\"], \"key3\": \"value3\", \"arrayvalue1\": \"\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 85,
+    "input": "{\"key\": \"{\\\\\"key\\\\\\\":[\\\"value\\\\\\\"],\\\"key2\\\":\"value2\"}\"}",
+    "expected": "{\"key\": \"{\\\"key\\\":[\\\"value\\\"],\\\"key2\\\":\\\"value2\\\"}\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 89,
+    "input": "{\"key\": , \"key2\": \"value2\"}",
+    "expected": "{\"key\": \"\", \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 90,
+    "input": "{\"array\":[{\"key\": \"value\"], \"key2\": \"value2\"}",
+    "expected": "{\"array\": [{\"key\": \"value\"}], \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 94,
+    "input": "[{\"key\":\"value\"}},{\"key\":\"value\"}]",
+    "expected": "[{\"key\": \"value\"}, {\"key\": \"value\"}]"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 95,
+    "input": "{'key': ['a':{'duplicated_key': 'duplicated_value', 'duplicated_key': 'duplicated_value'}]}",
+    "expected": "{\"key\": [{\"a\": {\"duplicated_key\": \"duplicated_value\"}}]}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 141,
+    "input": "{\"key\": \"value\"}, \"key2\": \"value2\"}",
+    "expected": "{\"key\": \"value\", \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 142,
+    "input": "{\"key\": \"value\"}, \"key2\": }",
+    "expected": "{\"key\": \"value\", \"key2\": \"\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 143,
+    "input": "{\"key\": \"value\"}, []",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 144,
+    "input": "{\"key\": \"value\"}, [\"abc\"]",
+    "expected": "[{\"key\": \"value\"}, [\"abc\"]]"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 145,
+    "input": "{\"key\": \"value\"}, {}",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 146,
+    "input": "{\"key\": \"value\"}, \"\" : \"value2\"}",
+    "expected": "{\"key\": \"value\", \"\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 147,
+    "input": "{\"key\": \"value\"}, \"key2\" \"value2\"}",
+    "expected": "{\"key\": \"value\", \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_object.py",
+    "line": 148,
+    "input": "{\"key1\": \"value1\"}, \"key2\": \"value2\", \"key3\": \"value3\"}",
+    "expected": "{\"key1\": \"value1\", \"key2\": \"value2\", \"key3\": \"value3\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 39,
+    "input": "\"",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 40,
+    "input": "\n",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 41,
+    "input": " ",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 42,
+    "input": "string",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 43,
+    "input": "stringbeforeobject {}",
+    "expected": "{}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 57,
+    "input": "{'key': 'string', 'key2': false, \"key3\": null, \"key4\": unquoted}",
+    "expected": "{\"key\": \"string\", \"key2\": false, \"key3\": null, \"key4\": \"unquoted\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 61,
+    "input": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York",
+    "expected": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 65,
+    "input": "{\"name\": \"John\", \"age\": 30, city: \"New York\"}",
+    "expected": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 69,
+    "input": "{\"name\": \"John\", \"age\": 30, \"city\": New York}",
+    "expected": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 73,
+    "input": "{\"name\": John, \"age\": 30, \"city\": \"New York\"}",
+    "expected": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 77,
+    "input": "{\u201cslanted_delimiter\u201d: \"value\"}",
+    "expected": "{\"slanted_delimiter\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 78,
+    "input": "{\"name\": \"John\", \"age\": 30, \"city\": \"New",
+    "expected": "{\"name\": \"John\", \"age\": 30, \"city\": \"New\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 79,
+    "input": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York, \"gender\": \"male\"}",
+    "expected": "{\"name\": \"John\", \"age\": 30, \"city\": \"New York\", \"gender\": \"male\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 84,
+    "input": "[{\"key\": \"value\", COMMENT \"notes\": \"lorem \"ipsum\", sic.\" }]",
+    "expected": "[{\"key\": \"value\", \"notes\": \"lorem \\\"ipsum\\\", sic.\"}]"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 88,
+    "input": "{\"key\": \"\"value\"}",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 89,
+    "input": "{\"key\": \"value\", 5: \"value\"}",
+    "expected": "{\"key\": \"value\", \"5\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 90,
+    "input": "{\"foo\": \"\\\"bar\\\"\"",
+    "expected": "{\"foo\": \"\\\"bar\\\"\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 91,
+    "input": "{\"\" key\":\"val\"",
+    "expected": "{\" key\": \"val\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 92,
+    "input": "{\"key\": value \"key2\" : \"value2\" ",
+    "expected": "{\"key\": \"value\", \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 93,
+    "input": "{\"key\": \"lorem ipsum ... \"sic \" tamet. ...}",
+    "expected": "{\"key\": \"lorem ipsum ... \\\"sic \\\" tamet. ...\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 96,
+    "input": "{\"key\": value , }",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 97,
+    "input": "{\"comment\": \"lorem, \"ipsum\" sic \"tamet\". To improve\"}",
+    "expected": "{\"comment\": \"lorem, \\\"ipsum\\\" sic \\\"tamet\\\". To improve\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 101,
+    "input": "{\"key\": \"v\"alu\"e\"} key:",
+    "expected": "{\"key\": \"v\\\"alu\\\"e\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 102,
+    "input": "{\"key\": \"v\"alue\", \"key2\": \"value2\"}",
+    "expected": "{\"key\": \"v\\\"alue\", \"key2\": \"value2\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 103,
+    "input": "[{\"key\": \"v\"alu,e\", \"key2\": \"value2\"}]",
+    "expected": "[{\"key\": \"v\\\"alu,e\", \"key2\": \"value2\"}]"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 251,
+    "input": "'\"'",
+    "expected": ""
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 252,
+    "input": "{\"key\": 'string\"\n\t\\le'",
+    "expected": "{\"key\": \"string\\\"\\n\\t\\\\le\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 253,
+    "input": "{\"real_content\": \"Some string: Some other string \\t Some string <a href=\\\"https://domain.com\\\">Some link</a>\"",
+    "expected": "{\"real_content\": \"Some string: Some other string \\t Some string <a href=\\\"https://domain.com\\\">Some link</a>\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 259,
+    "input": "{\"key_1\n\": \"value\"}",
+    "expected": "{\"key_1\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 260,
+    "input": "{\"key\t_\": \"value\"}",
+    "expected": "{\"key\\t_\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 261,
+    "input": "{\"key\": 'value'}",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 263,
+    "input": "{\"key\": \"valu\\'e\"}",
+    "expected": "{\"key\": \"valu'e\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 264,
+    "input": "{'key': \"{\\\"key\\\": 1, \\\"key2\\\": 1}\"}",
+    "expected": "{\"key\": \"{\\\"key\\\": 1, \\\"key2\\\": 1}\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 268,
+    "input": "{ \"content\": \"[LINK](\"https://google.com\")\" }",
+    "expected": "{\"content\": \"[LINK](\\\"https://google.com\\\")\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 272,
+    "input": "{ \"content\": \"[LINK](\" }",
+    "expected": "{\"content\": \"[LINK](\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 273,
+    "input": "{ \"content\": \"[LINK](\", \"key\": true }",
+    "expected": "{\"content\": \"[LINK](\", \"key\": true}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 320,
+    "input": "````{ \"key\": \"value\" }```",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 321,
+    "input": "{    \"a\": \"\",    \"b\": [ { \"c\": 1} ] \n}```",
+    "expected": "{\"a\": \"\", \"b\": [{\"c\": 1}]}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 322,
+    "input": "Based on the information extracted, here is the filled JSON output: ```json { 'a': 'b' } ```",
+    "expected": "{\"a\": \"b\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 326,
+    "input": "\n                       The next 64 elements are:\n                       ```json\n                       { \"key\": \"value\" }\n                       ```",
+    "expected": "{\"key\": \"value\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 365,
+    "input": "{\"key\": \"``\"",
+    "expected": "{\"key\": \"``\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 366,
+    "input": "{\"key\": \"```json\"",
+    "expected": "{\"key\": \"```json\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 367,
+    "input": "{\"key\": \"```json {\"key\": [{\"key1\": 1},{\"key2\": 2}]}```\"}",
+    "expected": "{\"key\": {\"key\": [{\"key1\": 1}, {\"key2\": 2}]}}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 371,
+    "input": "{\"response\": \"```json{}\"",
+    "expected": "{\"response\": \"```json{}\"}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 432,
+    "input": "  {\"key\": true, \"key2\": false, \"key3\": null}",
+    "expected": "{\"key\": true, \"key2\": false, \"key3\": null}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 433,
+    "input": "{\"key\": TRUE, \"key2\": FALSE, \"key3\": Null}   ",
+    "expected": "{\"key\": true, \"key2\": false, \"key3\": null}"
+  },
+  {
+    "file": "test_parse_string.py",
+    "line": 764,
+    "input": "{'': 1}",
+    "expected": "{\"\": 1}"
+  }
+]

@@ -1,0 +1,2226 @@
+{
+  "repairCases": [
+    {
+      "test": "parse full JSON object",
+      "input": "{\"a\":2.3e100,\"b\":\"str\",\"c\":null,\"d\":false,\"e\":[1,2,3]}",
+      "expected": "{\"a\":2.3e100,\"b\":\"str\",\"c\":null,\"d\":false,\"e\":[1,2,3]}"
+    },
+    {
+      "test": "parse whitespace",
+      "input": "  { \n } \t ",
+      "expected": "  { \n } \t "
+    },
+    {
+      "test": "parse object",
+      "input": "{}",
+      "expected": "{}"
+    },
+    {
+      "test": "parse object",
+      "input": "{  }",
+      "expected": "{  }"
+    },
+    {
+      "test": "parse object",
+      "input": "{\"a\": {}}",
+      "expected": "{\"a\": {}}"
+    },
+    {
+      "test": "parse object",
+      "input": "{\"a\": \"b\"}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "parse object",
+      "input": "{\"a\": 2}",
+      "expected": "{\"a\": 2}"
+    },
+    {
+      "test": "parse array",
+      "input": "[]",
+      "expected": "[]"
+    },
+    {
+      "test": "parse array",
+      "input": "[  ]",
+      "expected": "[  ]"
+    },
+    {
+      "test": "parse array",
+      "input": "[1,2,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "parse array",
+      "input": "[ 1 , 2 , 3 ]",
+      "expected": "[ 1 , 2 , 3 ]"
+    },
+    {
+      "test": "parse array",
+      "input": "[1,2,[3,4,5]]",
+      "expected": "[1,2,[3,4,5]]"
+    },
+    {
+      "test": "parse array",
+      "input": "[{}]",
+      "expected": "[{}]"
+    },
+    {
+      "test": "parse array",
+      "input": "{\"a\":[]}",
+      "expected": "{\"a\":[]}"
+    },
+    {
+      "test": "parse array",
+      "input": "[1, \"hi\", true, false, null, {}, []]",
+      "expected": "[1, \"hi\", true, false, null, {}, []]"
+    },
+    {
+      "test": "parse number",
+      "input": "23",
+      "expected": "23"
+    },
+    {
+      "test": "parse number",
+      "input": "0",
+      "expected": "0"
+    },
+    {
+      "test": "parse number",
+      "input": "0e+2",
+      "expected": "0e+2"
+    },
+    {
+      "test": "parse number",
+      "input": "0.0",
+      "expected": "0.0"
+    },
+    {
+      "test": "parse number",
+      "input": "-0",
+      "expected": "-0"
+    },
+    {
+      "test": "parse number",
+      "input": "2.3",
+      "expected": "2.3"
+    },
+    {
+      "test": "parse number",
+      "input": "2300e3",
+      "expected": "2300e3"
+    },
+    {
+      "test": "parse number",
+      "input": "2300e+3",
+      "expected": "2300e+3"
+    },
+    {
+      "test": "parse number",
+      "input": "2300e-3",
+      "expected": "2300e-3"
+    },
+    {
+      "test": "parse number",
+      "input": "-2",
+      "expected": "-2"
+    },
+    {
+      "test": "parse number",
+      "input": "2e-3",
+      "expected": "2e-3"
+    },
+    {
+      "test": "parse number",
+      "input": "2.3e-3",
+      "expected": "2.3e-3"
+    },
+    {
+      "test": "parse string",
+      "input": "\"str\"",
+      "expected": "\"str\""
+    },
+    {
+      "test": "parse string",
+      "input": "\"\\\"\\\\\\/\\b\\f\\n\\r\\t\"",
+      "expected": "\"\\\"\\\\\\/\\b\\f\\n\\r\\t\""
+    },
+    {
+      "test": "parse string",
+      "input": "\"\\u260E\"",
+      "expected": "\"\\u260E\""
+    },
+    {
+      "test": "parse keywords",
+      "input": "true",
+      "expected": "true"
+    },
+    {
+      "test": "parse keywords",
+      "input": "false",
+      "expected": "false"
+    },
+    {
+      "test": "parse keywords",
+      "input": "null",
+      "expected": "null"
+    },
+    {
+      "test": "parse keywords",
+      "input": "trueble",
+      "expected": "\"trueble\""
+    },
+    {
+      "test": "parse keywords",
+      "input": "Trueble",
+      "expected": "\"Trueble\""
+    },
+    {
+      "test": "parse keywords",
+      "input": "false_value",
+      "expected": "\"false_value\""
+    },
+    {
+      "test": "parse keywords",
+      "input": "false$",
+      "expected": "\"false$\""
+    },
+    {
+      "test": "parse keywords",
+      "input": "nullifiable",
+      "expected": "\"nullifiable\""
+    },
+    {
+      "test": "parse keywords",
+      "input": "[truee",
+      "expected": "[\"truee\"]"
+    },
+    {
+      "test": "correctly handle strings equaling a JSON delimiter",
+      "input": "\"\"",
+      "expected": "\"\""
+    },
+    {
+      "test": "correctly handle strings equaling a JSON delimiter",
+      "input": "\"[\"",
+      "expected": "\"[\""
+    },
+    {
+      "test": "correctly handle strings equaling a JSON delimiter",
+      "input": "\"]\"",
+      "expected": "\"]\""
+    },
+    {
+      "test": "correctly handle strings equaling a JSON delimiter",
+      "input": "\"{\"",
+      "expected": "\"{\""
+    },
+    {
+      "test": "correctly handle strings equaling a JSON delimiter",
+      "input": "\"}\"",
+      "expected": "\"}\""
+    },
+    {
+      "test": "correctly handle strings equaling a JSON delimiter",
+      "input": "\":\"",
+      "expected": "\":\""
+    },
+    {
+      "test": "correctly handle strings equaling a JSON delimiter",
+      "input": "\",\"",
+      "expected": "\",\""
+    },
+    {
+      "test": "supports unicode characters in a string",
+      "input": "\"★\"",
+      "expected": "\"★\""
+    },
+    {
+      "test": "supports unicode characters in a string",
+      "input": "\"★\"",
+      "expected": "\"★\""
+    },
+    {
+      "test": "supports unicode characters in a string",
+      "input": "\"😀\"",
+      "expected": "\"😀\""
+    },
+    {
+      "test": "supports unicode characters in a string",
+      "input": "\"😀\"",
+      "expected": "\"😀\""
+    },
+    {
+      "test": "supports unicode characters in a string",
+      "input": "\"йнформация\"",
+      "expected": "\"йнформация\""
+    },
+    {
+      "test": "supports escaped unicode characters in a string",
+      "input": "\"\\u2605\"",
+      "expected": "\"\\u2605\""
+    },
+    {
+      "test": "supports escaped unicode characters in a string",
+      "input": "\"\\u2605A\"",
+      "expected": "\"\\u2605A\""
+    },
+    {
+      "test": "supports escaped unicode characters in a string",
+      "input": "\"\\ud83d\\ude00\"",
+      "expected": "\"\\ud83d\\ude00\""
+    },
+    {
+      "test": "supports escaped unicode characters in a string",
+      "input": "\"\\u0439\\u043d\\u0444\\u043e\\u0440\\u043c\\u0430\\u0446\\u0438\\u044f\"",
+      "expected": "\"\\u0439\\u043d\\u0444\\u043e\\u0440\\u043c\\u0430\\u0446\\u0438\\u044f\""
+    },
+    {
+      "test": "supports unicode characters in a key",
+      "input": "{\"★\":true}",
+      "expected": "{\"★\":true}"
+    },
+    {
+      "test": "supports unicode characters in a key",
+      "input": "{\"★\":true}",
+      "expected": "{\"★\":true}"
+    },
+    {
+      "test": "supports unicode characters in a key",
+      "input": "{\"😀\":true}",
+      "expected": "{\"😀\":true}"
+    },
+    {
+      "test": "supports unicode characters in a key",
+      "input": "{\"😀\":true}",
+      "expected": "{\"😀\":true}"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "abc",
+      "expected": "\"abc\""
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "hello   world",
+      "expected": "\"hello   world\""
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "{\nmessage: hello world\n}",
+      "expected": "{\n\"message\": \"hello world\"\n}"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "{a:2}",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "{a: 2}",
+      "expected": "{\"a\": 2}"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "{2: 2}",
+      "expected": "{\"2\": 2}"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "{true: 2}",
+      "expected": "{\"true\": 2}"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "{\n  a: 2\n}",
+      "expected": "{\n  \"a\": 2\n}"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "[a,b]",
+      "expected": "[\"a\",\"b\"]"
+    },
+    {
+      "test": "should add missing quotes",
+      "input": "[\na,\nb\n]",
+      "expected": "[\n\"a\",\n\"b\"\n]"
+    },
+    {
+      "test": "should repair an unquoted url",
+      "input": "https://www.bible.com/",
+      "expected": "\"https://www.bible.com/\""
+    },
+    {
+      "test": "should repair an unquoted url",
+      "input": "{url:https://www.bible.com/}",
+      "expected": "{\"url\":\"https://www.bible.com/\"}"
+    },
+    {
+      "test": "should repair an unquoted url",
+      "input": "{url:https://www.bible.com/,\"id\":2}",
+      "expected": "{\"url\":\"https://www.bible.com/\",\"id\":2}"
+    },
+    {
+      "test": "should repair an unquoted url",
+      "input": "[https://www.bible.com/]",
+      "expected": "[\"https://www.bible.com/\"]"
+    },
+    {
+      "test": "should repair an unquoted url",
+      "input": "[https://www.bible.com/,2]",
+      "expected": "[\"https://www.bible.com/\",2]"
+    },
+    {
+      "test": "should repair an url with missing end quote",
+      "input": "\"https://www.bible.com/",
+      "expected": "\"https://www.bible.com/\""
+    },
+    {
+      "test": "should repair an url with missing end quote",
+      "input": "{\"url\":\"https://www.bible.com/}",
+      "expected": "{\"url\":\"https://www.bible.com/\"}"
+    },
+    {
+      "test": "should repair an url with missing end quote",
+      "input": "{\"url\":\"https://www.bible.com/,\"id\":2}",
+      "expected": "{\"url\":\"https://www.bible.com/\",\"id\":2}"
+    },
+    {
+      "test": "should repair an url with missing end quote",
+      "input": "[\"https://www.bible.com/]",
+      "expected": "[\"https://www.bible.com/\"]"
+    },
+    {
+      "test": "should repair an url with missing end quote",
+      "input": "[\"https://www.bible.com/,2]",
+      "expected": "[\"https://www.bible.com/\",2]"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "\"abc",
+      "expected": "\"abc\""
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "'abc",
+      "expected": "\"abc\""
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "\"12:20",
+      "expected": "\"12:20\""
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{\"time\":\"12:20}",
+      "expected": "{\"time\":\"12:20\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{\"date\":2024-10-18T18:35:22.229Z}",
+      "expected": "{\"date\":\"2024-10-18T18:35:22.229Z\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "\"She said:",
+      "expected": "\"She said:\""
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{\"text\": \"She said:",
+      "expected": "{\"text\": \"She said:\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "[\"hello, world]",
+      "expected": "[\"hello\", \"world\"]"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "[\"hello,\"world\"]",
+      "expected": "[\"hello\",\"world\"]"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{\"a\":\"b}",
+      "expected": "{\"a\":\"b\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{\"a\":\"b,\"c\":\"d\"}",
+      "expected": "{\"a\":\"b\",\"c\":\"d\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{\"a\":\"b,\"c\":\"d\"}",
+      "expected": "{\"a\":\"b\",\"c\":\"d\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{\"a\":\"b,c,\"d\":\"e\"}",
+      "expected": "{\"a\":\"b,c\",\"d\":\"e\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "{a:\"b,c,\"d\":\"e\"}",
+      "expected": "{\"a\":\"b,c\",\"d\":\"e\"}"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "[\"b,c,]",
+      "expected": "[\"b\",\"c\"]"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "‘abc",
+      "expected": "\"abc\""
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "\"it's working",
+      "expected": "\"it's working\""
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "[\"abc+/*comment*/\"def\"]",
+      "expected": "[\"abcdef\"]"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "[\"abc/*comment*/+\"def\"]",
+      "expected": "[\"abcdef\"]"
+    },
+    {
+      "test": "should add missing end quote",
+      "input": "[\"abc,/*comment*/\"def\"]",
+      "expected": "[\"abc\",\"def\"]"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "\"foo",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "[",
+      "expected": "[]"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "[\"foo",
+      "expected": "[\"foo\"]"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "[\"foo\"",
+      "expected": "[\"foo\"]"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "[\"foo\",",
+      "expected": "[\"foo\"]"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"foo\":\"bar\"",
+      "expected": "{\"foo\":\"bar\"}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"foo\":\"bar",
+      "expected": "{\"foo\":\"bar\"}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"foo\":",
+      "expected": "{\"foo\":null}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"foo\"",
+      "expected": "{\"foo\":null}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"foo",
+      "expected": "{\"foo\":null}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{",
+      "expected": "{}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "2.",
+      "expected": "2.0"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "[2.]",
+      "expected": "[2.0]"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "2e",
+      "expected": "2e0"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "2e+",
+      "expected": "2e+0"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "2e-",
+      "expected": "2e-0"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "[2e+]",
+      "expected": "[2e+0]"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"foo\":\"bar\\u20",
+      "expected": "{\"foo\":\"bar\"}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "\"\\u",
+      "expected": "\"\""
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "\"\\u2",
+      "expected": "\"\""
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "\"\\u260",
+      "expected": "\"\""
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "\"\\u2605",
+      "expected": "\"\\u2605\""
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"s \\ud",
+      "expected": "{\"s\": null}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"message\": \"it's working",
+      "expected": "{\"message\": \"it's working\"}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"text\":\"Hello Sergey,I hop",
+      "expected": "{\"text\":\"Hello Sergey,I hop\"}"
+    },
+    {
+      "test": "should repair truncated JSON",
+      "input": "{\"message\": \"with, multiple, commma's, you see?",
+      "expected": "{\"message\": \"with, multiple, commma's, you see?\"}"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[1,2,3,...]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[1, 2, 3, ... ]",
+      "expected": "[1, 2, 3  ]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[1,2,3,/*comment1*/.../*comment2*/]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[\n  1,\n  2,\n  3,\n  /*comment1*/  .../*comment2*/\n]",
+      "expected": "[\n  1,\n  2,\n  3\n    \n]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "{\"array\":[1,2,3,...]}",
+      "expected": "{\"array\":[1,2,3]}"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[1,2,3,...,9]",
+      "expected": "[1,2,3,9]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[...,7,8,9]",
+      "expected": "[7,8,9]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[..., 7,8,9]",
+      "expected": "[ 7,8,9]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[...]",
+      "expected": "[]"
+    },
+    {
+      "test": "should repair ellipsis in an array",
+      "input": "[ ... ]",
+      "expected": "[  ]"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{\"a\":2,\"b\":3,...}",
+      "expected": "{\"a\":2,\"b\":3}"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{\"a\":2,\"b\":3,/*comment1*/.../*comment2*/}",
+      "expected": "{\"a\":2,\"b\":3}"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{\n  \"a\":2,\n  \"b\":3,\n  /*comment1*/.../*comment2*/\n}",
+      "expected": "{\n  \"a\":2,\n  \"b\":3\n  \n}"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{\"a\":2,\"b\":3, ... }",
+      "expected": "{\"a\":2,\"b\":3  }"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{\"nested\":{\"a\":2,\"b\":3, ... }}",
+      "expected": "{\"nested\":{\"a\":2,\"b\":3  }}"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{\"a\":2,\"b\":3,...,\"z\":26}",
+      "expected": "{\"a\":2,\"b\":3,\"z\":26}"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{\"a\":2,\"b\":3,...}",
+      "expected": "{\"a\":2,\"b\":3}"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{...}",
+      "expected": "{}"
+    },
+    {
+      "test": "should repair ellipsis in an object",
+      "input": "{ ... }",
+      "expected": "{  }"
+    },
+    {
+      "test": "should add missing start quote",
+      "input": "abc\"",
+      "expected": "\"abc\""
+    },
+    {
+      "test": "should add missing start quote",
+      "input": "[a\",\"b\"]",
+      "expected": "[\"a\",\"b\"]"
+    },
+    {
+      "test": "should add missing start quote",
+      "input": "[a\",b\"]",
+      "expected": "[\"a\",\"b\"]"
+    },
+    {
+      "test": "should add missing start quote",
+      "input": "{\"a\":\"foo\",\"b\":\"bar\"}",
+      "expected": "{\"a\":\"foo\",\"b\":\"bar\"}"
+    },
+    {
+      "test": "should add missing start quote",
+      "input": "{a\":\"foo\",\"b\":\"bar\"}",
+      "expected": "{\"a\":\"foo\",\"b\":\"bar\"}"
+    },
+    {
+      "test": "should add missing start quote",
+      "input": "{\"a\":\"foo\",b\":\"bar\"}",
+      "expected": "{\"a\":\"foo\",\"b\":\"bar\"}"
+    },
+    {
+      "test": "should add missing start quote",
+      "input": "{\"a\":foo\",\"b\":\"bar\"}",
+      "expected": "{\"a\":\"foo\",\"b\":\"bar\"}"
+    },
+    {
+      "test": "should stop at the first next return when missing an end quote",
+      "input": "[\n\"abc,\n\"def\"\n]",
+      "expected": "[\n\"abc\",\n\"def\"\n]"
+    },
+    {
+      "test": "should stop at the first next return when missing an end quote",
+      "input": "[\n\"abc,  \n\"def\"\n]",
+      "expected": "[\n\"abc\",  \n\"def\"\n]"
+    },
+    {
+      "test": "should stop at the first next return when missing an end quote",
+      "input": "[\"abc]\n",
+      "expected": "[\"abc\"]\n"
+    },
+    {
+      "test": "should stop at the first next return when missing an end quote",
+      "input": "[\"abc  ]\n",
+      "expected": "[\"abc\"  ]\n"
+    },
+    {
+      "test": "should stop at the first next return when missing an end quote",
+      "input": "[\n[\n\"abc\n]\n]\n",
+      "expected": "[\n[\n\"abc\"\n]\n]\n"
+    },
+    {
+      "test": "should replace single quotes with double quotes",
+      "input": "{'a':2}",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should replace single quotes with double quotes",
+      "input": "{'a':'foo'}",
+      "expected": "{\"a\":\"foo\"}"
+    },
+    {
+      "test": "should replace single quotes with double quotes",
+      "input": "{\"a\":'foo'}",
+      "expected": "{\"a\":\"foo\"}"
+    },
+    {
+      "test": "should replace single quotes with double quotes",
+      "input": "{a:'foo',b:'bar'}",
+      "expected": "{\"a\":\"foo\",\"b\":\"bar\"}"
+    },
+    {
+      "test": "should replace special quotes with double quotes",
+      "input": "{“a”:“b”}",
+      "expected": "{\"a\":\"b\"}"
+    },
+    {
+      "test": "should replace special quotes with double quotes",
+      "input": "{‘a’:‘b’}",
+      "expected": "{\"a\":\"b\"}"
+    },
+    {
+      "test": "should replace special quotes with double quotes",
+      "input": "{`a´:`b´}",
+      "expected": "{\"a\":\"b\"}"
+    },
+    {
+      "test": "should not replace special quotes inside a normal string",
+      "input": "\"Rounded “ quote\"",
+      "expected": "\"Rounded “ quote\""
+    },
+    {
+      "test": "should not replace special quotes inside a normal string",
+      "input": "'Rounded “ quote'",
+      "expected": "\"Rounded “ quote\""
+    },
+    {
+      "test": "should not replace special quotes inside a normal string",
+      "input": "\"Rounded ’ quote\"",
+      "expected": "\"Rounded ’ quote\""
+    },
+    {
+      "test": "should not replace special quotes inside a normal string",
+      "input": "'Rounded ’ quote'",
+      "expected": "\"Rounded ’ quote\""
+    },
+    {
+      "test": "should not replace special quotes inside a normal string",
+      "input": "'Double \" quote'",
+      "expected": "\"Double \\\" quote\""
+    },
+    {
+      "test": "should not crash when repairing quotes",
+      "input": "{pattern: '’'}",
+      "expected": "{\"pattern\": \"’\"}"
+    },
+    {
+      "test": "should leave string content untouched",
+      "input": "\"{a:b}\"",
+      "expected": "\"{a:b}\""
+    },
+    {
+      "test": "should add/remove escape characters",
+      "input": "\"foo'bar\"",
+      "expected": "\"foo'bar\""
+    },
+    {
+      "test": "should add/remove escape characters",
+      "input": "\"foo\\\"bar\"",
+      "expected": "\"foo\\\"bar\""
+    },
+    {
+      "test": "should add/remove escape characters",
+      "input": "'foo\"bar'",
+      "expected": "\"foo\\\"bar\""
+    },
+    {
+      "test": "should add/remove escape characters",
+      "input": "'foo\\'bar'",
+      "expected": "\"foo'bar\""
+    },
+    {
+      "test": "should add/remove escape characters",
+      "input": "\"foo\\'bar\"",
+      "expected": "\"foo'bar\""
+    },
+    {
+      "test": "should add/remove escape characters",
+      "input": "\"\\a\"",
+      "expected": "\"a\""
+    },
+    {
+      "test": "should replace backslash-escaped newline characters",
+      "input": "\"first\\\nsecond\"",
+      "expected": "\"first\\nsecond\""
+    },
+    {
+      "test": "should repair a missing object value",
+      "input": "{\"a\":}",
+      "expected": "{\"a\":null}"
+    },
+    {
+      "test": "should repair a missing object value",
+      "input": "{\"a\":,\"b\":2}",
+      "expected": "{\"a\":null,\"b\":2}"
+    },
+    {
+      "test": "should repair a missing object value",
+      "input": "{\"a\":",
+      "expected": "{\"a\":null}"
+    },
+    {
+      "test": "should repair undefined values",
+      "input": "{\"a\":undefined}",
+      "expected": "{\"a\":null}"
+    },
+    {
+      "test": "should repair undefined values",
+      "input": "[undefined]",
+      "expected": "[null]"
+    },
+    {
+      "test": "should repair undefined values",
+      "input": "undefined",
+      "expected": "null"
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "\"hello\bworld\"",
+      "expected": "\"hello\\bworld\""
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "\"hello\fworld\"",
+      "expected": "\"hello\\fworld\""
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "\"hello\nworld\"",
+      "expected": "\"hello\\nworld\""
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "\"hello\rworld\"",
+      "expected": "\"hello\\rworld\""
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "\"hello\tworld\"",
+      "expected": "\"hello\\tworld\""
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "{\"key\nafter\": \"foo\"}",
+      "expected": "{\"key\\nafter\": \"foo\"}"
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "[\"hello\nworld\"]",
+      "expected": "[\"hello\\nworld\"]"
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "[\"hello\nworld\"  ]",
+      "expected": "[\"hello\\nworld\"  ]"
+    },
+    {
+      "test": "should escape unescaped control characters",
+      "input": "[\"hello\nworld\"\n]",
+      "expected": "[\"hello\\nworld\"\n]"
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "\"The TV has a 24\" screen\"",
+      "expected": "\"The TV has a 24\\\" screen\""
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "{\"key\": \"apple \"bee\" carrot\"}",
+      "expected": "{\"key\": \"apple \\\"bee\\\" carrot\"}"
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "[\",\",\":\"]",
+      "expected": "[\",\",\":\"]"
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "[\"a\" 2]",
+      "expected": "[\"a\", 2]"
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "[\"a\" 2",
+      "expected": "[\"a\", 2]"
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "[\",\" 2",
+      "expected": "[\",\", 2]"
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "{ \"height\": \"(5'3\")\" }",
+      "expected": "{ \"height\": \"(5'3\\\")\" }"
+    },
+    {
+      "test": "should escape unescaped double quotes",
+      "input": "\"The TV is 72\"\"",
+      "expected": "\"The TV is 72\\\"\""
+    },
+    {
+      "test": "should escape unescaped double quotes in the middle of a string",
+      "input": "\"He is six feet (72\") tall\"",
+      "expected": "\"He is six feet (72\\\") tall\""
+    },
+    {
+      "test": "should escape unescaped double quotes in the middle of a string",
+      "input": "\"a (b) ((c\") d)\"",
+      "expected": "\"a (b) ((c\\\") d)\""
+    },
+    {
+      "test": "should escape unescaped double quotes in the middle of a string",
+      "input": "\"He (52) is six feet ((72\")) tall\"",
+      "expected": "\"He (52) is six feet ((72\\\")) tall\""
+    },
+    {
+      "test": "should escape unescaped double quotes in the middle of a string",
+      "input": "\"the list [1, 2\"] more\"",
+      "expected": "\"the list [1, 2\\\"] more\""
+    },
+    {
+      "test": "should escape unescaped double quotes in the middle of a string",
+      "input": "\"the set {a, b\"} more\"",
+      "expected": "\"the set {a, b\\\"} more\""
+    },
+    {
+      "test": "should escape unescaped double quotes in the middle of a string",
+      "input": "[\"foo)\" 2]",
+      "expected": "[\"foo)\", 2]"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\": \"foo bar\"}",
+      "expected": "{\"a\": \"foo bar\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\":᠎\"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\": \"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\": \"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\":​\"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\": \"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\": \"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\":　\"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace special white space characters",
+      "input": "{\"a\":﻿\"foo\"}",
+      "expected": "{\"a\": \"foo\"}"
+    },
+    {
+      "test": "should replace non normalized left/right quotes",
+      "input": "‘foo’",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should replace non normalized left/right quotes",
+      "input": "“foo”",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should replace non normalized left/right quotes",
+      "input": "`foo´",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should replace non normalized left/right quotes",
+      "input": "`foo'",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should replace non normalized left/right quotes",
+      "input": "`foo'",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should remove block comments",
+      "input": "/* foo */ {}",
+      "expected": " {}"
+    },
+    {
+      "test": "should remove block comments",
+      "input": "{} /* foo */ ",
+      "expected": "{}  "
+    },
+    {
+      "test": "should remove block comments",
+      "input": "{} /* foo ",
+      "expected": "{} "
+    },
+    {
+      "test": "should remove block comments",
+      "input": "\n/* foo */\n{}",
+      "expected": "\n\n{}"
+    },
+    {
+      "test": "should remove block comments",
+      "input": "{\"a\":\"foo\",/*hello*/\"b\":\"bar\"}",
+      "expected": "{\"a\":\"foo\",\"b\":\"bar\"}"
+    },
+    {
+      "test": "should remove block comments",
+      "input": "{\"flag\":/*boolean*/true}",
+      "expected": "{\"flag\":true}"
+    },
+    {
+      "test": "should remove line comments",
+      "input": "{} // comment",
+      "expected": "{} "
+    },
+    {
+      "test": "should remove line comments",
+      "input": "{\n\"a\":\"foo\",//hello\n\"b\":\"bar\"\n}",
+      "expected": "{\n\"a\":\"foo\",\n\"b\":\"bar\"\n}"
+    },
+    {
+      "test": "should not remove comments inside a string",
+      "input": "\"/* foo */\"",
+      "expected": "\"/* foo */\""
+    },
+    {
+      "test": "should remove comments after a string containing a delimiter",
+      "input": "[\"a\"/* foo */]",
+      "expected": "[\"a\"]"
+    },
+    {
+      "test": "should remove comments after a string containing a delimiter",
+      "input": "[\"(a)\"/* foo */]",
+      "expected": "[\"(a)\"]"
+    },
+    {
+      "test": "should remove comments after a string containing a delimiter",
+      "input": "[\"a]\"/* foo */]",
+      "expected": "[\"a]\"]"
+    },
+    {
+      "test": "should remove comments after a string containing a delimiter",
+      "input": "{\"a\":\"b\"/* foo */}",
+      "expected": "{\"a\":\"b\"}"
+    },
+    {
+      "test": "should remove comments after a string containing a delimiter",
+      "input": "{\"a\":\"(b)\"/* foo */}",
+      "expected": "{\"a\":\"(b)\"}"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback_123({});",
+      "expected": "{}"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback_123([]);",
+      "expected": "[]"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback_123(2);",
+      "expected": "2"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback_123(\"foo\");",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback_123(null);",
+      "expected": "null"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback_123(true);",
+      "expected": "true"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback_123(false);",
+      "expected": "false"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "callback({}",
+      "expected": "{}"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "/* foo bar */ callback_123 ({})",
+      "expected": " {}"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "/* foo bar */ callback_123 ({})",
+      "expected": " {}"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "/* foo bar */\ncallback_123({})",
+      "expected": "\n{}"
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "/* foo bar */ callback_123 (  {}  )",
+      "expected": "   {}  "
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "  /* foo bar */   callback_123({});  ",
+      "expected": "     {}  "
+    },
+    {
+      "test": "should strip JSONP notation",
+      "input": "\n/* foo\nbar */\ncallback_123 ({});\n\n",
+      "expected": "\n\n{}\n\n"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "```\n{\"a\":\"b\"}\n```",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "```json\n{\"a\":\"b\"}\n```",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "```\n{\"a\":\"b\"}\n",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "\n{\"a\":\"b\"}\n```",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "```{\"a\":\"b\"}```",
+      "expected": "{\"a\":\"b\"}"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "```\n[1,2,3]\n```",
+      "expected": "\n[1,2,3]\n"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "```python\n{\"a\":\"b\"}\n```",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip markdown fenced code blocks",
+      "input": "\n ```json\n{\"a\":\"b\"}\n```\n  ",
+      "expected": "\n \n{\"a\":\"b\"}\n\n  "
+    },
+    {
+      "test": "should strip invalid markdown fenced code blocks",
+      "input": "[```\n{\"a\":\"b\"}\n```]",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip invalid markdown fenced code blocks",
+      "input": "[```json\n{\"a\":\"b\"}\n```]",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip invalid markdown fenced code blocks",
+      "input": "{```\n{\"a\":\"b\"}\n```}",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should strip invalid markdown fenced code blocks",
+      "input": "{```json\n{\"a\":\"b\"}\n```}",
+      "expected": "\n{\"a\":\"b\"}\n"
+    },
+    {
+      "test": "should repair escaped string contents",
+      "input": "\\\"hello world\\\"",
+      "expected": "\"hello world\""
+    },
+    {
+      "test": "should repair escaped string contents",
+      "input": "\\\"hello world\\",
+      "expected": "\"hello world\""
+    },
+    {
+      "test": "should repair escaped string contents",
+      "input": "\\\"hello \\\\\"world\\\\\"\\\"",
+      "expected": "\"hello \\\"world\\\"\""
+    },
+    {
+      "test": "should repair escaped string contents",
+      "input": "[\\\"hello \\\\\"world\\\\\"\\\"]",
+      "expected": "[\"hello \\\"world\\\"\"]"
+    },
+    {
+      "test": "should repair escaped string contents",
+      "input": "{\\\"stringified\\\": \\\"hello \\\\\"world\\\\\"\\\"}",
+      "expected": "{\"stringified\": \"hello \\\"world\\\"\"}"
+    },
+    {
+      "test": "should repair escaped string contents",
+      "input": "\\\"hello\"",
+      "expected": "\"hello\""
+    },
+    {
+      "test": "should strip a leading comma from an array",
+      "input": "[,1,2,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should strip a leading comma from an array",
+      "input": "[/* a */,/* b */1,2,3]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should strip a leading comma from an array",
+      "input": "[, 1,2,3]",
+      "expected": "[ 1,2,3]"
+    },
+    {
+      "test": "should strip a leading comma from an array",
+      "input": "[ , 1,2,3]",
+      "expected": "[  1,2,3]"
+    },
+    {
+      "test": "should strip a leading comma from an object",
+      "input": "{,\"message\": \"hi\"}",
+      "expected": "{\"message\": \"hi\"}"
+    },
+    {
+      "test": "should strip a leading comma from an object",
+      "input": "{/* a */,/* b */\"message\": \"hi\"}",
+      "expected": "{\"message\": \"hi\"}"
+    },
+    {
+      "test": "should strip a leading comma from an object",
+      "input": "{ ,\"message\": \"hi\"}",
+      "expected": "{ \"message\": \"hi\"}"
+    },
+    {
+      "test": "should strip a leading comma from an object",
+      "input": "{, \"message\": \"hi\"}",
+      "expected": "{ \"message\": \"hi\"}"
+    },
+    {
+      "test": "should strip trailing commas from an array",
+      "input": "[1,2,3,]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should strip trailing commas from an array",
+      "input": "[1,2,3,\n]",
+      "expected": "[1,2,3\n]"
+    },
+    {
+      "test": "should strip trailing commas from an array",
+      "input": "[1,2,3,  \n  ]",
+      "expected": "[1,2,3  \n  ]"
+    },
+    {
+      "test": "should strip trailing commas from an array",
+      "input": "[1,2,3,/*foo*/]",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should strip trailing commas from an array",
+      "input": "{\"array\":[1,2,3,]}",
+      "expected": "{\"array\":[1,2,3]}"
+    },
+    {
+      "test": "should strip trailing commas from an array",
+      "input": "\"[1,2,3,]\"",
+      "expected": "\"[1,2,3,]\""
+    },
+    {
+      "test": "should strip trailing commas from an object",
+      "input": "{\"a\":2,}",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should strip trailing commas from an object",
+      "input": "{\"a\":2  ,  }",
+      "expected": "{\"a\":2    }"
+    },
+    {
+      "test": "should strip trailing commas from an object",
+      "input": "{\"a\":2  , \n }",
+      "expected": "{\"a\":2   \n }"
+    },
+    {
+      "test": "should strip trailing commas from an object",
+      "input": "{\"a\":2/*foo*/,/*foo*/}",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should strip trailing commas from an object",
+      "input": "{},",
+      "expected": "{}"
+    },
+    {
+      "test": "should strip trailing commas from an object",
+      "input": "\"{a:2,}\"",
+      "expected": "\"{a:2,}\""
+    },
+    {
+      "test": "should strip trailing comma at the end",
+      "input": "4,",
+      "expected": "4"
+    },
+    {
+      "test": "should strip trailing comma at the end",
+      "input": "4 ,",
+      "expected": "4 "
+    },
+    {
+      "test": "should strip trailing comma at the end",
+      "input": "4 , ",
+      "expected": "4  "
+    },
+    {
+      "test": "should strip trailing comma at the end",
+      "input": "{\"a\":2},",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should strip trailing comma at the end",
+      "input": "[1,2,3],",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "{",
+      "expected": "{}"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "{\"a\":2",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "{\"a\":2,",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "{\"a\":{\"b\":2}",
+      "expected": "{\"a\":{\"b\":2}}"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "{\n  \"a\":{\"b\":2\n}",
+      "expected": "{\n  \"a\":{\"b\":2\n}}"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "[{\"b\":2]",
+      "expected": "[{\"b\":2}]"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "[{\"b\":2\n]",
+      "expected": "[{\"b\":2}\n]"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "[{\"i\":1{\"i\":2}]",
+      "expected": "[{\"i\":1},{\"i\":2}]"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "[{\"i\":1,{\"i\":2}]",
+      "expected": "[{\"i\":1},{\"i\":2}]"
+    },
+    {
+      "test": "should add a missing closing brace for an object",
+      "input": "[{{]",
+      "expected": "[{},{}]"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "{\"a\": 1}}",
+      "expected": "{\"a\": 1}"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "{\"a\": 1}}]}",
+      "expected": "{\"a\": 1}"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "{\"a\": 1 }  }  ]  }  ",
+      "expected": "{\"a\": 1 }        "
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "{\"a\":2]",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "{\"a\":2,]",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "{}}",
+      "expected": "{}"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "[2,}",
+      "expected": "[2]"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "[}",
+      "expected": "[]"
+    },
+    {
+      "test": "should remove a redundant closing brace for an object",
+      "input": "{]",
+      "expected": "{}"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "[",
+      "expected": "[]"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "[1,2,3",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "[1,2,3,",
+      "expected": "[1,2,3]"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "[[1,2,3,",
+      "expected": "[[1,2,3]]"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "{\n\"values\":[1,2,3\n}",
+      "expected": "{\n\"values\":[1,2,3]\n}"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "{\n\"values\":[1,2,3\n",
+      "expected": "{\n\"values\":[1,2,3]}\n"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "[1,[}]",
+      "expected": "[1,[]]"
+    },
+    {
+      "test": "should add a missing closing bracket for an array",
+      "input": "{\"a\": 1, \"b\": [}",
+      "expected": "{\"a\": 1, \"b\": []}"
+    },
+    {
+      "test": "should strip MongoDB data types",
+      "input": "NumberLong(\"2\")",
+      "expected": "\"2\""
+    },
+    {
+      "test": "should strip MongoDB data types",
+      "input": "{\"_id\":ObjectId(\"123\")}",
+      "expected": "{\"_id\":\"123\"}"
+    },
+    {
+      "test": "should strip MongoDB data types",
+      "input": "{\n   \"_id\" : ObjectId(\"123\"),\n   \"isoDate\" : ISODate(\"2012-12-19T06:01:17.171Z\"),\n   \"regularNumber\" : 67,\n   \"long\" : NumberLong(\"2\"),\n   \"long2\" : NumberLong(2),\n   \"int\" : NumberInt(\"3\"),\n   \"int2\" : NumberInt(3),\n   \"decimal\" : NumberDecimal(\"4\"),\n   \"decimal2\" : NumberDecimal(4)\n}",
+      "expected": "{\n   \"_id\" : \"123\",\n   \"isoDate\" : \"2012-12-19T06:01:17.171Z\",\n   \"regularNumber\" : 67,\n   \"long\" : \"2\",\n   \"long2\" : 2,\n   \"int\" : \"3\",\n   \"int2\" : 3,\n   \"decimal\" : \"4\",\n   \"decimal2\" : 4\n}"
+    },
+    {
+      "test": "should parse an unquoted string",
+      "input": "hello world",
+      "expected": "\"hello world\""
+    },
+    {
+      "test": "should parse an unquoted string",
+      "input": "She said: no way",
+      "expected": "\"She said: no way\""
+    },
+    {
+      "test": "should parse an unquoted string",
+      "input": "[\"This is C(2)\", \"This is F(3)]",
+      "expected": "[\"This is C(2)\", \"This is F(3)\"]"
+    },
+    {
+      "test": "should parse an unquoted string",
+      "input": "[\"This is C(2)\", This is F(3)]",
+      "expected": "[\"This is C(2)\", \"This is F(3)\"]"
+    },
+    {
+      "test": "should replace Python constants None, True, False",
+      "input": "True",
+      "expected": "true"
+    },
+    {
+      "test": "should replace Python constants None, True, False",
+      "input": "False",
+      "expected": "false"
+    },
+    {
+      "test": "should replace Python constants None, True, False",
+      "input": "None",
+      "expected": "null"
+    },
+    {
+      "test": "should turn unknown symbols into a string",
+      "input": "foo",
+      "expected": "\"foo\""
+    },
+    {
+      "test": "should turn unknown symbols into a string",
+      "input": "[1,foo,4]",
+      "expected": "[1,\"foo\",4]"
+    },
+    {
+      "test": "should turn unknown symbols into a string",
+      "input": "{foo: bar}",
+      "expected": "{\"foo\": \"bar\"}"
+    },
+    {
+      "test": "should turn unknown symbols into a string",
+      "input": "foo 2 bar",
+      "expected": "\"foo 2 bar\""
+    },
+    {
+      "test": "should turn unknown symbols into a string",
+      "input": "{greeting: hello world}",
+      "expected": "{\"greeting\": \"hello world\"}"
+    },
+    {
+      "test": "should turn unknown symbols into a string",
+      "input": "{greeting: hello world\nnext: \"line\"}",
+      "expected": "{\"greeting\": \"hello world\",\n\"next\": \"line\"}"
+    },
+    {
+      "test": "should turn unknown symbols into a string",
+      "input": "{greeting: hello world!}",
+      "expected": "{\"greeting\": \"hello world!\"}"
+    },
+    {
+      "test": "should repair invalid numbers",
+      "input": "2.",
+      "expected": "2.0"
+    },
+    {
+      "test": "should repair invalid numbers",
+      "input": ".3",
+      "expected": "0.3"
+    },
+    {
+      "test": "should repair invalid numbers",
+      "input": "-.3",
+      "expected": "-0.3"
+    },
+    {
+      "test": "should repair invalid numbers",
+      "input": "-",
+      "expected": "-0"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "ES2020",
+      "expected": "\"ES2020\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "0.0.1",
+      "expected": "\"0.0.1\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "746de9ad-d4ff-4c66-97d7-00a92ad46967",
+      "expected": "\"746de9ad-d4ff-4c66-97d7-00a92ad46967\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "234..5",
+      "expected": "\"234..5\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "[0.0.1,2]",
+      "expected": "[\"0.0.1\",2]"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "[2 0.0.1 2]",
+      "expected": "[2, \"0.0.1 2\"]"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "2e3.4",
+      "expected": "\"2e3.4\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "00.",
+      "expected": "\"00.\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "-05",
+      "expected": "\"-05\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "e",
+      "expected": "\"e\""
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "[e],",
+      "expected": "[\"e\"]"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "[e5],",
+      "expected": "[\"e5\"]"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "[-e5],",
+      "expected": "[\"-e5\"]"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "{\"k\": e},",
+      "expected": "{\"k\": \"e\"}"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "{\"n\": 05}",
+      "expected": "{\"n\": \"05\"}"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": "[05e]",
+      "expected": "[\"05e\"]"
+    },
+    {
+      "test": "should turn invalid unrepairable numbers into strings",
+      "input": ".",
+      "expected": "0.0"
+    },
+    {
+      "test": "should repair regular expressions",
+      "input": "{regex: /standalone-styles.css/}",
+      "expected": "{\"regex\": \"/standalone-styles.css/\"}"
+    },
+    {
+      "test": "should repair regular expressions",
+      "input": "/[a-z]_/",
+      "expected": "\"/[a-z]_/\""
+    },
+    {
+      "test": "should repair regular expressions",
+      "input": "/\\//",
+      "expected": "\"/\\\\//\""
+    },
+    {
+      "test": "should escape quotes in repaired regular expressions",
+      "input": "/foo\"; console.log(-1); \"/",
+      "expected": "\"/foo\\\"; console.log(-1); \\\"/\""
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "\"hello\" + \" world\"",
+      "expected": "\"hello world\""
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "\"hello\" +\n \" world\"",
+      "expected": "\"hello world\""
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "\"a\"+\"b\"+\"c\"",
+      "expected": "\"abc\""
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "\"hello\" + /*comment*/ \" world\"",
+      "expected": "\"hello world\""
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "{\n  \"greeting\": 'hello' +\n 'world'\n}",
+      "expected": "{\n  \"greeting\": \"helloworld\"\n}"
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "\"hello +\n \" world\"",
+      "expected": "\"hello world\""
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "\"hello +",
+      "expected": "\"hello\""
+    },
+    {
+      "test": "should concatenate strings",
+      "input": "[\"hello +]",
+      "expected": "[\"hello\"]"
+    },
+    {
+      "test": "should repair missing comma between array items",
+      "input": "{\"array\": [{}{}]}",
+      "expected": "{\"array\": [{},{}]}"
+    },
+    {
+      "test": "should repair missing comma between array items",
+      "input": "{\"array\": [{}\n{}]}",
+      "expected": "{\"array\": [{},\n{}]}"
+    },
+    {
+      "test": "should repair missing comma between array items",
+      "input": "{\"array\": [\n{}\n{}\n]}",
+      "expected": "{\"array\": [\n{},\n{}\n]}"
+    },
+    {
+      "test": "should repair missing comma between array items",
+      "input": "{\"array\": [\n1\n2\n]}",
+      "expected": "{\"array\": [\n1,\n2\n]}"
+    },
+    {
+      "test": "should repair missing comma between array items",
+      "input": "{\"array\": [\n\"a\"\n\"b\"\n]}",
+      "expected": "{\"array\": [\n\"a\",\n\"b\"\n]}"
+    },
+    {
+      "test": "should repair missing comma between array items",
+      "input": "[\n{},\n{}\n]",
+      "expected": "[\n{},\n{}\n]"
+    },
+    {
+      "test": "should repair missing comma between object properties",
+      "input": "{\"a\":2\n\"b\":3\n}",
+      "expected": "{\"a\":2,\n\"b\":3\n}"
+    },
+    {
+      "test": "should repair missing comma between object properties",
+      "input": "{\"a\":2\n\"b\":3\nc:4}",
+      "expected": "{\"a\":2,\n\"b\":3,\n\"c\":4}"
+    },
+    {
+      "test": "should repair missing comma between object properties",
+      "input": "{\n  \"firstName\": \"John\"\n  lastName: Smith",
+      "expected": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Smith\"}"
+    },
+    {
+      "test": "should repair missing comma between object properties",
+      "input": "{\n  \"firstName\": \"John\" /* comment */ \n  lastName: Smith",
+      "expected": "{\n  \"firstName\": \"John\",  \n  \"lastName\": \"Smith\"}"
+    },
+    {
+      "test": "should repair missing comma between object properties",
+      "input": "{\n  \"firstName\": \"John\"\n  ,  lastName: Smith",
+      "expected": "{\n  \"firstName\": \"John\"\n  ,  \"lastName\": \"Smith\"}"
+    },
+    {
+      "test": "should repair truncated numbers",
+      "input": "{\"a\":2.",
+      "expected": "{\"a\":2.0}"
+    },
+    {
+      "test": "should repair truncated numbers",
+      "input": "{\"a\":2e",
+      "expected": "{\"a\":2e0}"
+    },
+    {
+      "test": "should repair truncated numbers",
+      "input": "{\"a\":2e-",
+      "expected": "{\"a\":2e-0}"
+    },
+    {
+      "test": "should repair truncated numbers",
+      "input": "{\"a\":-",
+      "expected": "{\"a\":-0}"
+    },
+    {
+      "test": "should repair truncated numbers",
+      "input": "[2e,",
+      "expected": "[2e0]"
+    },
+    {
+      "test": "should repair truncated numbers",
+      "input": "[2e ",
+      "expected": "[2e0] "
+    },
+    {
+      "test": "should repair truncated numbers",
+      "input": "[-,",
+      "expected": "[-0]"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\"a\" \"b\"}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\"a\" 2}",
+      "expected": "{\"a\": 2}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\"a\" true}",
+      "expected": "{\"a\": true}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\"a\" false}",
+      "expected": "{\"a\": false}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\"a\" null}",
+      "expected": "{\"a\": null}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\"a\"2}",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\n\"a\" \"b\"\n}",
+      "expected": "{\n\"a\": \"b\"\n}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{\"a\" 'b'}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{'a' 'b'}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{“a” “b”}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{a 'b'}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "should repair missing colon between object key and value",
+      "input": "{a “b”}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "should repair missing a combination of comma, quotes and brackets",
+      "input": "{\"array\": [\na\nb\n]}",
+      "expected": "{\"array\": [\n\"a\",\n\"b\"\n]}"
+    },
+    {
+      "test": "should repair missing a combination of comma, quotes and brackets",
+      "input": "1\n2",
+      "expected": "[\n1,\n2\n]"
+    },
+    {
+      "test": "should repair missing a combination of comma, quotes and brackets",
+      "input": "[a,b\nc]",
+      "expected": "[\"a\",\"b\",\n\"c\"]"
+    },
+    {
+      "test": "should repair newline separated json (for example from MongoDB)",
+      "input": "/* 1 */\n{}\n\n/* 2 */\n{}\n\n/* 3 */\n{}\n",
+      "expected": "[\n\n{},\n\n\n{},\n\n\n{}\n\n]"
+    },
+    {
+      "test": "should repair newline separated json having commas",
+      "input": "/* 1 */\n{},\n\n/* 2 */\n{},\n\n/* 3 */\n{}\n",
+      "expected": "[\n\n{},\n\n\n{},\n\n\n{}\n\n]"
+    },
+    {
+      "test": "should repair newline separated json having commas and trailing comma",
+      "input": "/* 1 */\n{},\n\n/* 2 */\n{},\n\n/* 3 */\n{},\n",
+      "expected": "[\n\n{},\n\n\n{},\n\n\n{}\n\n]"
+    },
+    {
+      "test": "should repair a comma separated list with value",
+      "input": "1,2,3",
+      "expected": "[\n1,2,3\n]"
+    },
+    {
+      "test": "should repair a comma separated list with value",
+      "input": "1,2,3,",
+      "expected": "[\n1,2,3\n]"
+    },
+    {
+      "test": "should repair a comma separated list with value",
+      "input": "1\n2\n3",
+      "expected": "[\n1,\n2,\n3\n]"
+    },
+    {
+      "test": "should repair a comma separated list with value",
+      "input": "a\nb",
+      "expected": "[\n\"a\",\n\"b\"\n]"
+    },
+    {
+      "test": "should repair a comma separated list with value",
+      "input": "a,b",
+      "expected": "[\n\"a\",\"b\"\n]"
+    },
+    {
+      "test": "should repair a number with leading zeros",
+      "input": "0789",
+      "expected": "\"0789\""
+    },
+    {
+      "test": "should repair a number with leading zeros",
+      "input": "000789",
+      "expected": "\"000789\""
+    },
+    {
+      "test": "should repair a number with leading zeros",
+      "input": "001.2",
+      "expected": "\"001.2\""
+    },
+    {
+      "test": "should repair a number with leading zeros",
+      "input": "002e3",
+      "expected": "\"002e3\""
+    },
+    {
+      "test": "should repair a number with leading zeros",
+      "input": "[0789]",
+      "expected": "[\"0789\"]"
+    },
+    {
+      "test": "should repair a number with leading zeros",
+      "input": "{value:0789}",
+      "expected": "{\"value\":\"0789\"}"
+    },
+    {
+      "test": "should repair named HTML entities",
+      "input": "{&quot;name&quot;: &quot;John&quot;}",
+      "expected": "{\"name\": \"John\"}"
+    },
+    {
+      "test": "should repair named HTML entities",
+      "input": "&quot;hello&quot;",
+      "expected": "\"hello\""
+    },
+    {
+      "test": "should repair named HTML entities",
+      "input": "{&quot;a&quot;:2}",
+      "expected": "{\"a\":2}"
+    },
+    {
+      "test": "should repair named HTML entities",
+      "input": "[&quot;a&quot;, &quot;b&quot;]",
+      "expected": "[\"a\", \"b\"]"
+    },
+    {
+      "test": "should repair named HTML entities",
+      "input": "{&quot;a&quot;: &quot;b &amp; c&quot;}",
+      "expected": "{\"a\": \"b & c\"}"
+    },
+    {
+      "test": "should repair named HTML entities",
+      "input": "{&quot;a&quot;: &quot;&lt;b&gt;&quot;}",
+      "expected": "{\"a\": \"<b>\"}"
+    },
+    {
+      "test": "should repair named HTML entities",
+      "input": "{&quot;a&quot;: &apos;hello&apos;}",
+      "expected": "{\"a\": \"hello\"}"
+    },
+    {
+      "test": "should repair numeric HTML entities",
+      "input": "&#34;hello&#34;",
+      "expected": "\"hello\""
+    },
+    {
+      "test": "should repair numeric HTML entities",
+      "input": "&#x22;hello&#x22;",
+      "expected": "\"hello\""
+    },
+    {
+      "test": "should repair numeric HTML entities",
+      "input": "{&#34;a&#34;: &#34;b&#34;}",
+      "expected": "{\"a\": \"b\"}"
+    },
+    {
+      "test": "should decode HTML entities inside the string they open",
+      "input": "{&quot;a&quot;: &quot;b &amp; c&quot;}",
+      "expected": "{\"a\": \"b & c\"}"
+    },
+    {
+      "test": "should decode HTML entities inside the string they open",
+      "input": "{&quot;a&quot;: &quot;1 &lt; 2&quot;}",
+      "expected": "{\"a\": \"1 < 2\"}"
+    },
+    {
+      "test": "should not decode HTML entities inside a string opened by a real quote",
+      "input": "{\"a\": \"&amp; test\"}",
+      "expected": "{\"a\": \"&amp; test\"}"
+    },
+    {
+      "test": "should not decode HTML entities inside a string opened by a real quote",
+      "input": "{\"html\": \"&quot;bold&quot;\"}",
+      "expected": "{\"html\": \"&quot;bold&quot;\"}"
+    },
+    {
+      "test": "should not decode HTML entities inside a string opened by a real quote",
+      "input": "{a: '&amp; test'}",
+      "expected": "{\"a\": \"&amp; test\"}"
+    },
+    {
+      "test": "should decode entities per string, independent of key order",
+      "input": "{&quot;a&quot;: 1, b: 'AT&amp;T'}",
+      "expected": "{\"a\": 1, \"b\": \"AT&amp;T\"}"
+    },
+    {
+      "test": "should decode entities per string, independent of key order",
+      "input": "{b: 'AT&amp;T', &quot;a&quot;: 1}",
+      "expected": "{\"b\": \"AT&amp;T\", \"a\": 1}"
+    },
+    {
+      "test": "should escape a literal quote inside an entity-opened string",
+      "input": "&quot;he\"llo&quot;",
+      "expected": "\"he\\\"llo\""
+    },
+    {
+      "test": "should keep a truncated HTML entity as literal text",
+      "input": "&quot",
+      "expected": "\"&quot\""
+    },
+    {
+      "test": "should keep a truncated HTML entity as literal text",
+      "input": "&#",
+      "expected": "\"&#\""
+    },
+    {
+      "test": "should keep a truncated HTML entity as literal text",
+      "input": "&",
+      "expected": "\"&\""
+    }
+  ],
+  "throwCases": [
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "[\"y\"\\, \"z\"]",
+      "err": "Error: Unexpected character \"\\\\\""
+    },
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "[\"y\", \"z\"\\]",
+      "err": "Error: Unexpected character \"\\\\\""
+    },
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "[\"y\" \\, \"z\"]",
+      "err": "Error: Unexpected character \"\\\\\""
+    },
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "[\"y\", \"z\"]\\",
+      "err": "Error: Unexpected character \"\\\\\""
+    },
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "[\"y\",\\\\ \"z\"]",
+      "err": "Error: Unexpected character \"\\\\\""
+    },
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "[[\"y\"],\\[\"z\"]]",
+      "err": "Error: Unexpected character \"[\""
+    },
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "\"y\"\\, \"z\"",
+      "err": "Error: Unexpected character \"\\\\\""
+    },
+    {
+      "test": "should repair a backslash character outside of a string",
+      "input": "{\"a\": \"y\"\\, \"b\"\\: \"z\"}",
+      "err": "Error: Unexpected character \"\\\\\""
+    }
+  ]
+}

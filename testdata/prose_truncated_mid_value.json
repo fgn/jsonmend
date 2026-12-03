@@ -1,0 +1,3 @@
+{
+  "Summary": "Service recovered cleanly after rolling restart.\nHistory: shard rebalance and index compaction.\nSee also public/archive.txt.",
+  "Configuration": "- Worker pool: 10 req/s\n- Retries: 2x/req with 200 ms/step backoff\n- Cache TTL: 500 ms/key, recent update\n- On burst: throttle 100 req/s\n- Follow up in 1 week via local/status.txt
